@@ -358,14 +358,14 @@ span.co{cursor:default}
   </div>
   <div id="tab-tone" hidden>
     <section class="mkt">
-      <div class="mhead"><h2>미국 실적 톤 변화</h2><span class="badge" id="tn-count">-</span><span class="hours">SEC 실적 발표문</span></div>
+      <div class="mhead"><h2>미국 실적 톤 변화</h2><span class="badge" id="tn-count">-</span><span class="hours" id="tn-upd">SEC 실적 발표문</span></div>
       <div class="ctrl2 nh-ctrl">
         <div class="filters" id="tn-base"><button data-v="q" class="on">전분기 대비</button><button data-v="y">전년 동기 대비</button></div>
         <div class="filters" id="tn-dir"><button data-v="all" class="on">전체</button><button data-v="1">톤 개선</button><button data-v="-1">톤 악화</button></div>
       </div>
       <input class="search" id="tn-q" type="search" placeholder="회사 이름·티커" aria-label="실적 톤 회사 검색" autocomplete="off">
       <div id="tn-list"><div class="err" style="padding:24px 0">불러오는 중…</div></div>
-      <p class="note">점수는 발표문 속 긍정 단어와 부정 단어의 비율(-100~100)이에요. 단어를 세는 방식이라 문맥까지 읽지는 못하니 참고용으로 보고, 원문도 확인해 주세요. 컨퍼런스콜 발언은 포함되지 않아요.</p>
+      <p class="note">점수는 발표문 속 긍정 단어와 부정 단어의 비율(-100~100)이에요. 단어를 세는 방식이라 문맥까지 읽지는 못하니 참고용으로 보고, 원문도 확인해 주세요. 긍정·부정 단어가 6개보다 적으면 점수를 매기지 않아요. 컨퍼런스콜 발언은 포함되지 않아요.</p>
     </section>
   </div>
 </main>
@@ -1161,6 +1161,7 @@ bindChips("#es-market", "market", v => v);
 let tone = null, toneAt = 0;
 const tn = {base: "q", dir: "all", q: "", open: null};
 const TONE_GAP = 10;  // 점수가 이만큼 이상 움직여야 개선·악화로 본다
+const TONE_MIN = 6;   // 긍정·부정 단어가 이보다 적으면 점수를 매기지 않는다
 const toneMove = d => d == null ? null : d >= TONE_GAP ? 1 : d <= -TONE_GAP ? -1 : 0;
 const signedN = v => (v > 0 ? "+" : "") + v;
 
@@ -1184,18 +1185,19 @@ function toneDetail(x) {
 function renderTone() {
   if (!tone) return;
   const q = tn.q.trim().toLowerCase();
-  const list = tone.items.map(x => ({...x, diff: x[tn.base] ? x.score - x[tn.base].score : null}))
+  const list = tone.items.map(x => ({...x, few: x.pos + x.neg < TONE_MIN, diff: x[tn.base] && x.pos + x.neg >= TONE_MIN ? x.score - x[tn.base].score : null}))
     .filter(x => (tn.dir === "all" || toneMove(x.diff) === +tn.dir) && (!q || x.sym.toLowerCase().includes(q) || (x.nm || "").toLowerCase().includes(q)))
     .sort((a, b) => b.d.localeCompare(a.d) || (b.cap || 0) - (a.cap || 0));
+  if (tone.updated) $("#tn-upd").textContent = "SEC 발표문 · " + new Date(tone.updated * 1000).toLocaleDateString("ko-KR", {month: "numeric", day: "numeric"}) + " 수집";
   $("#tn-count").textContent = list.length + "개 회사";
   const vs = tn.base === "q" ? "전분기" : "전년";
   $("#tn-list").innerHTML = list.map(x => {
     const mv = toneMove(x.diff), c = x[tn.base];
-    const label = mv == null ? "비교 없음" : mv > 0 ? "▲ 톤 개선" : mv < 0 ? "▼ 톤 악화" : "– 비슷";
+    const label = x.few ? "단어 적음" : mv == null ? "비교 없음" : mv > 0 ? "▲ 톤 개선" : mv < 0 ? "▼ 톤 악화" : "– 비슷";
     const hint = c?.words.slice(0, 3).map(([ko, , n1, n0]) => `${ko.split(" (")[0]} ${n1 > n0 ? "↑" : "↓"}`).join(" · ");
     return `<div class="tn-row"><button class="tn-h" data-sym="${esc(x.sym)}" aria-expanded="${tn.open === x.sym}">
       <div class="n">${esc(x.nm || x.sym)}<span class="mk2">${esc(x.sym)}</span><small>${x.d.slice(5).replace("-", "/")} 발표${hint ? " · " + esc(hint) : ""}</small></div>
-      <div class="r"><b class="${mv == null ? "flat" : dir(mv)}">${label}</b><small>${x.score}점${x.diff == null ? "" : ` (${vs} 대비 ${signedN(x.diff)})`}</small></div></button>
+      <div class="r"><b class="${mv == null ? "flat" : dir(mv)}">${label}</b><small>${x.few ? "점수 없음" : x.score + "점"}${x.diff == null ? "" : ` (${vs} 대비 ${signedN(x.diff)})`}</small></div></button>
       ${tn.open === x.sym ? toneDetail(x) : ""}</div>`;
   }).join("") || `<div class="err" style="padding:24px 0">${tone.items.length ? "조건에 맞는 회사가 없어요" : "아직 모아 둔 발표문이 없어요"}</div>`;
 }

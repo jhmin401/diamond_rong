@@ -194,6 +194,19 @@ def segments(old, new):
     return out
 
 
+def readable(s):
+    """용어 정의나 줄이 잘려 끊긴 조각은 보여주지 않는다."""
+    return not re.search(r"\b(?:is|are) defined as\b|\bwe define\b|\bexcluding \(i\)", s, re.I) \
+        and re.search(r"[.!?][\"')]*$", s) is not None
+
+
+def tidy(c):
+    """비교 결과에서 읽을 만한 문장만 남긴다."""
+    c["changed"] = [g for g in c["changed"] if readable(" ".join(t for k, t in g if k >= 0))]
+    c["new"], c["gone"] = ([s for s in c[k] if readable(s)] for k in ("new", "gone"))
+    return c
+
+
 def weight(s):
     """보여줄 만한 문장인가: 전망 문장과 톤 단어가 많은 문장을 앞에."""
     return (2 if OUTLOOK.search(s) else 0) + min(3, sum(bool(rx.search(s)) for rx, _, pol in TERMS if pol)) \
@@ -233,10 +246,10 @@ def compare(now, old):
             changed.append((weight(nn[i][0]) + weight(on[j][0]), segments(on[j][0], nn[i][0])))
     changed.sort(key=lambda x: -x[0])
     pick = lambda xs, used: [s for w, s in sorted(((weight(s), s) for k, (s, _) in enumerate(xs) if k not in used),
-                                                  key=lambda x: -x[0]) if w >= 2][:4]
-    return {"score": m0["score"], "words": [w for _, w in words[:12]],
+                                                  key=lambda x: -x[0]) if w >= 2 and readable(s)][:4]
+    return tidy({"score": m0["score"], "words": [w for _, w in words[:12]],
             "changed": [s for w, s in changed if w >= 2][:4],
-            "new": pick(nn, used_n), "gone": pick(on, used_o)}
+            "new": pick(nn, used_n), "gone": pick(on, used_o)})
 
 
 # ---------------- SEC에서 받기 ----------------
