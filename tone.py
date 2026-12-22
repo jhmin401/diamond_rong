@@ -309,14 +309,9 @@ def load():
 
 
 def tickers():
-    """티커 → SEC 회사 번호(CIK). 큰 목록 파일이 막히면 같은 내용의 작은 목록을 쓴다."""
-    try:
-        d = json.loads(fetch("https://www.sec.gov/files/company_tickers.json"))
-        return {v["ticker"].upper(): v["cik_str"] for v in d.values()}
-    except RuntimeError as e:
-        print(f"  tone: {e} → ticker.txt로 다시 시도")
-        lines = fetch("https://www.sec.gov/include/ticker.txt").decode().splitlines()
-        return {t.upper(): int(c) for t, c in (ln.split("\t") for ln in lines if "\t" in ln)}
+    """티커 → SEC 회사 번호(CIK). SEC가 GitHub 서버에는 티커 목록 파일을 내주지 않아 저장소에 넣어 둔다.
+    시총 상위 미국 종목 중 실적 8-K를 내는 회사만 있다. 새로 커진 회사는 cik.json에 추가하면 된다."""
+    return json.loads((BASE / "cik.json").read_text(encoding="utf-8"))
 
 
 def collect(rows, budget=BUDGET):
