@@ -15,6 +15,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 PORT = 8080
 PREFIX = "/diamond_rong"
+SITE = "https://jhmin401.github.io" + PREFIX
 CACHE_SEC = 60
 
 # (구역, 이름, 야후 심볼)
@@ -639,17 +640,19 @@ def news():
 
 
 NAVER = "https://stock.naver.com/api/securityService/marketindex"
-# (그룹, 이름, 네이버 종류, 로이터 코드)
+# (그룹, 이름, 네이버 종류, 로이터 코드, 과거 시세를 받을 곳)
+# 네이버가 일부 선물의 과거 시세를 로그인해야 볼 수 있게 바꿔서(현재가는 공개), 그런 항목은
+# 야후의 같은 선물(심볼)에서 받거나, 야후에 없으면("site") 사이트에 쌓인 기록에 이어붙인다
 MACRO = [
-    ("oil", "WTI", "energy", "CLcv1"),
-    ("oil", "브렌트유", "energy", "LCOcv1"),
-    ("oil", "두바이유", "energy", "DCBc1"),
-    ("kr_bond", "국채 3년", "bond", "KR3YT=RR"),
-    ("kr_bond", "국채 10년", "bond", "KR10YT=RR"),
-    ("us_bond", "국채 5년", "bond", "US5YT=RR"),
-    ("us_bond", "국채 10년", "bond", "US10YT=RR"),
-    ("dxy", "달러인덱스", "exchange", ".DXY"),
-    ("gold", "국제 금", "metals", "GCcv1"),
+    ("oil", "WTI", "energy", "CLcv1", "CL=F"),
+    ("oil", "브렌트유", "energy", "LCOcv1", "naver"),
+    ("oil", "두바이유", "energy", "DCBc1", "site"),
+    ("kr_bond", "국채 3년", "bond", "KR3YT=RR", "naver"),
+    ("kr_bond", "국채 10년", "bond", "KR10YT=RR", "naver"),
+    ("us_bond", "국채 5년", "bond", "US5YT=RR", "naver"),
+    ("us_bond", "국채 10년", "bond", "US10YT=RR", "naver"),
+    ("dxy", "달러인덱스", "exchange", ".DXY", "naver"),
+    ("gold", "국제 금", "metals", "GCcv1", "GC=F"),
 ]
 MACRO_PAGES = 5  # 한 번에 60일씩 → 약 1년치
 _macro_cache = {"at": 0, "data": None}
@@ -668,7 +671,13 @@ def num(v):
         return None
 
 
-def macro_history(kind, code):
+def macro_history(kind, code, src):
+    if src == "site":
+        return []
+    if src != "naver":
+        pts, _ = yahoo_points(src, "1y", "1d")
+        # 미국 동부 자정이 찍혀 오므로 UTC 날짜가 곧 거래일이다
+        return [(time.strftime("%Y-%m-%d", time.gmtime(t)), v) for t, v in pts]
     rows = []
     for page in range(1, MACRO_PAGES + 1):
         part = naver_json(f"/{kind}/{code}/prices?page={page}&pageSize=60")
@@ -679,23 +688,35 @@ def macro_history(kind, code):
     return sorted((d, v) for d, v in pts.items() if v is not None)
 
 
+def macro_saved():
+    """지금 사이트에 올라가 있는 매크로 기록 {코드: [(날짜, 값)]}."""
+    d = json.loads(get(f"{SITE}/data/macro.json?t={int(time.time())}"))
+    return {s["code"]: s["points"] for v in d.values() if isinstance(v, list) for s in v}
+
+
 def macro():
     if _macro_cache["data"] and time.time() - _macro_cache["at"] < 600:
         return _macro_cache["data"]
-    # 지금 값 (실시간)
+    # 지금 값 (실시간). 한 곳이 막혀도 나머지 항목은 갱신한다
     now = {}
     for path in ["/energy", "/bond/nation/KOR?sortType=", "/bond/nation/USA?sortType=",
                  "/metals", "/majors/exchange"]:
-        for it in naver_json(path):
+        for it in safe(naver_json, path, label="매크로 " + path) or []:
             now[it["reutersCode"]] = (it["localTradedAt"][:10], num(it["closePrice"]))
     with ThreadPoolExecutor(len(MACRO)) as ex:
-        hists = list(ex.map(lambda m: macro_history(m[2], m[3]), MACRO))
+        hists = list(ex.map(lambda m: safe(macro_history, *m[2:], label="매크로 " + m[1]), MACRO))
+    # 과거 시세를 못 받은 항목은 사이트에 있던 기록을 쓴다
+    saved = {} if all(hists) else safe(macro_saved) or {}
     data = {"updated": int(time.time())}
-    for (group, name, kind, code), hist in zip(MACRO, hists):
+    for (group, name, _, code, _), hist in zip(MACRO, hists):
+        pts = dict(hist or saved.get(code, []))
         if code in now and now[code][1] is not None:
-            day, val = now[code]
-            hist = [p for p in hist if p[0] != day] + [(day, val)]
-        data.setdefault(group, []).append({"name": name, "code": code, "points": hist})
+            pts[now[code][0]] = now[code][1]
+        if len(pts) >= 2:
+            data.setdefault(group, []).append({"name": name, "code": code, "points": sorted(pts.items())[-MACRO_PAGES * 60 - 1:]})
+    missing = {m[0] for m in MACRO} - set(data)
+    if missing:
+        raise RuntimeError(f"매크로 {missing} 자료가 없음")
     _macro_cache.update(at=time.time(), data=data)
     return data
 
