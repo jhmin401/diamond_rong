@@ -1197,7 +1197,7 @@ function renderTone() {
       <div class="n">${esc(x.nm || x.sym)}<span class="mk2">${esc(x.sym)}</span><small>${x.d.slice(5).replace("-", "/")} 발표${hint ? " · " + esc(hint) : ""}</small></div>
       <div class="r"><b class="${mv == null ? "flat" : dir(mv)}">${label}</b><small>${x.score}점${x.diff == null ? "" : ` (${vs} 대비 ${signedN(x.diff)})`}</small></div></button>
       ${tn.open === x.sym ? toneDetail(x) : ""}</div>`;
-  }).join("") || `<div class="err" style="padding:24px 0">${tone.items.length ? "조건에 맞는 회사가 없어요" : "발표문을 모으는 중이에요. 잠시 뒤에 다시 열어주세요"}</div>`;
+  }).join("") || `<div class="err" style="padding:24px 0">${tone.items.length ? "조건에 맞는 회사가 없어요" : "아직 모아 둔 발표문이 없어요"}</div>`;
 }
 
 async function loadTone() {

@@ -2,6 +2,7 @@
 
 SEC 8-K(항목 2.02)에 첨부된 실적 발표문(EX-99)을 받아 단어 빈도와 문장을 비교하고 tone.json에 저장한다.
 AI를 쓰지 않고 정해 둔 단어 목록으로 세므로 비꼼·맥락까지 읽지는 못한다.
+SEC가 GitHub 서버의 접속을 막아서 내 PC에서 "python tone.py"로 모은 뒤 tone.json을 GitHub에 올린다.
 회사마다 6시간에 한 번 새 발표가 있는지 보고, 새 발표가 있을 때만 원문을 받는다.
 """
 import gzip
@@ -25,10 +26,17 @@ UNIVERSE = 150       # 시가총액 상위 몇 개 회사까지 볼지
 CHECK_SEC = 6 * 3600
 BUDGET = 100         # 한 번 실행에 쓰는 시간(초). 남은 회사는 다음 실행 때 이어서
 MIN_WORDS = 200      # 이보다 짧으면 실적 발표문으로 보지 않는다
-# SEC 문서 서버는 자동 접속 도구에 연락처(이메일)를 요구하고, 없으면 403으로 막는다.
-# 저장소가 공개라 코드에 적지 않고 환경 변수로 받는다 (GitHub에서는 저장소 Secret "SEC_CONTACT")
-CONTACT = os.environ.get("SEC_CONTACT", "").strip()
-UA = f"Personal Market Dashboard {CONTACT}".strip()  # SEC가 안내하는 형식: 이름 이메일
+# SEC는 자동 접속 도구에 연락처(이메일)를 요구한다. 저장소가 공개라 코드에 적지 않고
+# 환경 변수 SEC_CONTACT나 내 PC에만 있는 .sec_contact 파일에서 읽는다 (.gitignore에 있음)
+CONTACT_FILE = BASE / ".sec_contact"
+
+
+def contact():
+    c = os.environ.get("SEC_CONTACT", "").strip()
+    if not c and CONTACT_FILE.exists():
+        c = CONTACT_FILE.read_text(encoding="utf-8").strip()
+    return c if re.fullmatch(r"[!-?A-~]+@[!-?A-~]+\.[!-?A-~]+", c) else ""
+
 
 # (정규식, 한글 이름, 성격: 1 긍정 · -1 부정 · 0 주제)
 TERMS = [(re.compile(rf"\b(?:{p})\b", re.I), ko, pol) for p, ko, pol in [
@@ -92,7 +100,7 @@ def fetch(url):
         wait = max(0.0, _next[0] - time.monotonic())
         _next[0] = time.monotonic() + wait + 0.17
     time.sleep(wait)
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+    req = urllib.request.Request(url, headers={"User-Agent": f"Personal Market Dashboard {contact()}".strip(), "Accept-Encoding": "gzip"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             body = r.read()
@@ -326,8 +334,8 @@ def collect(rows, budget=BUDGET):
     # 요청할 것이 없으면 SEC에 아예 접속하지 않는다
     if checked and len(checked) >= UNIVERSE * 0.9 and all(start - t < CHECK_SEC for t in checked.values()):
         return data
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", CONTACT):
-        raise RuntimeError("SEC_CONTACT가 " + ("이메일 형식이 아님" if CONTACT else "설정되지 않음"))
+    if not contact():
+        raise RuntimeError("SEC 연락처 이메일이 없음 (python tone.py를 먼저 실행)")
     ciks = tickers()
     uni, seen = {}, set()
     for r in rows:
@@ -380,5 +388,10 @@ def collect(rows, budget=BUDGET):
 
 if __name__ == "__main__":
     import server
+    if not contact():
+        CONTACT_FILE.write_text(input("SEC에 알릴 이메일 주소 (이 PC에만 저장): ").strip(), encoding="utf-8")
+        if not contact():
+            CONTACT_FILE.unlink()
+            raise SystemExit("이메일 형식이 아니에요. 다시 실행해 주세요")
     d = collect(server.us_stocks()["rows"], budget=900)
-    print(f"{len(d['items'])}개 회사")
+    print(f"{len(d['items'])}개 회사를 tone.json에 저장했어요. GitHub에 올리면 사이트에 나와요")

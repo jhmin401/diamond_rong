@@ -29,17 +29,14 @@ jobs:
 
       - name: 데이터 모으기
         run: python build.py
-        env:
-          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}  # 실적 톤: SEC가 요구하는 연락처 이메일
 
-      - name: 추정치·실적 톤 저장
+      - name: 추정치 저장
         run: |
-          if [ -n "$(git status --porcelain estimates.json tone.json)" ]; then
+          if [ -n "$(git status --porcelain estimates.json)" ]; then
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
             git add estimates.json
-            if [ -f tone.json ]; then git add tone.json; fi
-            git commit -m "추정치·실적 톤 갱신"
+            git commit -m "추정치 갱신"
             git push
           fi
 
@@ -54,7 +51,6 @@ jobs:
   # "No artifacts named github-pages" 오류가 나는 경우가 있었다.
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'  # 다른 브랜치는 모으기만 해 보고 배포하지 않는다
     runs-on: ubuntu-latest
     environment:
       name: github-pages
