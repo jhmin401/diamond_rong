@@ -232,6 +232,23 @@ span.co{cursor:default}
 .nw .m{font-size:12px;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
 .nw .s{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw .new{color:var(--up);font-weight:700;margin-left:4px}
+/* 실적 톤 */
+.tn-row{border-top:1px solid var(--line)}
+.tn-row:first-child{border-top:0}
+.tn-h{display:flex;align-items:center;gap:10px;width:100%;padding:12px 2px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tn-h:hover{background:var(--chip)}
+.tn-h .n{flex:1;min-width:0;font-weight:600}
+.tn-h .n small{display:block;font-size:12px;color:var(--sub);font-weight:400;margin-top:2px}
+.tn-h .r{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.tn-h .r b{display:block}
+.tn-h .r small{font-size:12px;color:var(--sub)}
+.tn-d{padding:0 2px 16px}
+.tn-w{display:flex;flex-wrap:wrap;gap:6px}
+.tn-w span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--chip);font-variant-numeric:tabular-nums}
+.tn-w b{font-weight:700}
+.tn-s{font-size:14px;line-height:1.6;padding:8px 10px;margin-top:6px;border-radius:10px;background:var(--chip);overflow-wrap:anywhere}
+.tn-s ins{text-decoration:none;font-weight:700;color:var(--open)}
+.tn-s del{color:var(--sub)}
 /* 헬로키티 테마 */
 :root[data-skin="kitty"]{
   --bg:#fff0f5; --card:#ffffff; --text:#4a2c3a; --sub:#a86b85; --line:#ffd1e1;
@@ -290,6 +307,7 @@ span.co{cursor:default}
     <button data-tab="macro">매크로</button>
     <button data-tab="news">주요뉴스</button>
     <button data-tab="estimate">추정치</button>
+    <button data-tab="tone">실적 톤</button>
   </nav>
 </header>
 <main>
@@ -338,6 +356,18 @@ span.co{cursor:default}
     <div class="cols" id="es-body"><div class="skel"></div><div class="skel"></div></div>
     <p class="note" id="es-note"></p>
   </div>
+  <div id="tab-tone" hidden>
+    <section class="mkt">
+      <div class="mhead"><h2>미국 실적 톤 변화</h2><span class="badge" id="tn-count">-</span><span class="hours">SEC 실적 발표문</span></div>
+      <div class="ctrl2 nh-ctrl">
+        <div class="filters" id="tn-base"><button data-v="q" class="on">전분기 대비</button><button data-v="y">전년 동기 대비</button></div>
+        <div class="filters" id="tn-dir"><button data-v="all" class="on">전체</button><button data-v="1">톤 개선</button><button data-v="-1">톤 악화</button></div>
+      </div>
+      <input class="search" id="tn-q" type="search" placeholder="회사 이름·티커" aria-label="실적 톤 회사 검색" autocomplete="off">
+      <div id="tn-list"><div class="err" style="padding:24px 0">불러오는 중…</div></div>
+      <p class="note">점수는 발표문 속 긍정 단어와 부정 단어의 비율(-100~100)이에요. 단어를 세는 방식이라 문맥까지 읽지는 못하니 참고용으로 보고, 원문도 확인해 주세요. 컨퍼런스콜 발언은 포함되지 않아요.</p>
+    </section>
+  </div>
 </main>
 <script>
 const $ = s => document.querySelector(s);
@@ -355,13 +385,14 @@ skinLabel();
 // 탭 전환
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  const tab = b.dataset.tab, built = ["kr", "us", "newhigh", "macro", "news", "estimate"];
+  const tab = b.dataset.tab, built = ["kr", "us", "newhigh", "macro", "news", "estimate", "tone"];
   for (const t of built) $("#tab-" + t).hidden = t !== tab;
   if (BOARDS[tab]) BOARDS[tab].load();
   if (tab === "newhigh") loadHighs();
   if (tab === "macro") loadMacro();
   if (tab === "news") loadNews();
   if (tab === "estimate") loadEstimates();
+  if (tab === "tone") loadTone();
   try { localStorage.setItem("tab", b.dataset.tab); } catch (e) {}
 });
 
@@ -1125,6 +1156,74 @@ function bindChips(sel, key, conv) {
 bindChips("#es-period", "period", Number);
 bindChips("#es-item", "item", v => v);
 bindChips("#es-market", "market", v => v);
+
+// 실적 톤 탭
+let tone = null, toneAt = 0;
+const tn = {base: "q", dir: "all", q: "", open: null};
+const TONE_GAP = 10;  // 점수가 이만큼 이상 움직여야 개선·악화로 본다
+const toneMove = d => d == null ? null : d >= TONE_GAP ? 1 : d <= -TONE_GAP ? -1 : 0;
+const signedN = v => (v > 0 ? "+" : "") + v;
+
+function toneDetail(x) {
+  const c = x[tn.base], day = d => d.slice(2).replace(/-/g, ".");
+  const links = `<div class="links"><a href="${esc(x.url)}" target="_blank" rel="noopener">이번 발표문 (${day(x.d)})</a>
+    ${c ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">비교한 발표문 (${day(c.d)})</a>` : ""}</div>`;
+  if (!c) return `<div class="tn-d"><div class="err">비교할 ${tn.base === "q" ? "전분기" : "전년 동기"} 발표문을 찾지 못했어요</div>${links}</div>`;
+  const block = (title, html) => html ? `<div class="sub2">${title}</div>${html}` : "";
+  // 긍정 단어가 늘거나 부정 단어가 줄면 up, 반대면 down. 주제어는 색을 넣지 않는다
+  const words = c.words.map(([ko, pol, n1, n0]) =>
+    `<span class="${pol ? dir(pol * (n1 - n0)) : ""}">${esc(ko)} <b>${n0}→${n1}회</b>${n0 ? n1 ? "" : " 사라짐" : " 새로 등장"}</span>`).join("");
+  const sent = s => `<div class="tn-s" lang="en">${s}</div>`;
+  const body = block("자주 쓰는 말의 변화", words && `<div class="tn-w">${words}</div>`)
+    + block("표현이 바뀐 문장", c.changed.map(seg => sent(seg.map(([k, t]) => k > 0 ? `<ins>${esc(t)}</ins>` : k < 0 ? `<del>${esc(t)}</del>` : esc(t)).join(" "))).join(""))
+    + block("새로 나온 문장", c.new.map(s => sent(esc(s))).join(""))
+    + block("빠진 문장", c.gone.map(s => sent(`<del style="text-decoration:none">${esc(s)}</del>`)).join(""));
+  return `<div class="tn-d">${body || `<div class="err">눈에 띄게 달라진 워딩이 없어요</div>`}${links}</div>`;
+}
+
+function renderTone() {
+  if (!tone) return;
+  const q = tn.q.trim().toLowerCase();
+  const list = tone.items.map(x => ({...x, diff: x[tn.base] ? x.score - x[tn.base].score : null}))
+    .filter(x => (tn.dir === "all" || toneMove(x.diff) === +tn.dir) && (!q || x.sym.toLowerCase().includes(q) || (x.nm || "").toLowerCase().includes(q)))
+    .sort((a, b) => b.d.localeCompare(a.d) || (b.cap || 0) - (a.cap || 0));
+  $("#tn-count").textContent = list.length + "개 회사";
+  const vs = tn.base === "q" ? "전분기" : "전년";
+  $("#tn-list").innerHTML = list.map(x => {
+    const mv = toneMove(x.diff), c = x[tn.base];
+    const label = mv == null ? "비교 없음" : mv > 0 ? "▲ 톤 개선" : mv < 0 ? "▼ 톤 악화" : "– 비슷";
+    const hint = c?.words.slice(0, 3).map(([ko, , n1, n0]) => `${ko.split(" (")[0]} ${n1 > n0 ? "↑" : "↓"}`).join(" · ");
+    return `<div class="tn-row"><button class="tn-h" data-sym="${esc(x.sym)}" aria-expanded="${tn.open === x.sym}">
+      <div class="n">${esc(x.nm || x.sym)}<span class="mk2">${esc(x.sym)}</span><small>${x.d.slice(5).replace("-", "/")} 발표${hint ? " · " + esc(hint) : ""}</small></div>
+      <div class="r"><b class="${mv == null ? "flat" : dir(mv)}">${label}</b><small>${x.score}점${x.diff == null ? "" : ` (${vs} 대비 ${signedN(x.diff)})`}</small></div></button>
+      ${tn.open === x.sym ? toneDetail(x) : ""}</div>`;
+  }).join("") || `<div class="err" style="padding:24px 0">${tone.items.length ? "조건에 맞는 회사가 없어요" : "발표문을 모으는 중이에요. 잠시 뒤에 다시 열어주세요"}</div>`;
+}
+
+async function loadTone() {
+  if (tone && Date.now() - toneAt < 600000) return renderTone();
+  try {
+    const r = await fetch("data/tone.json", {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    tone = await r.json();
+    toneAt = Date.now();
+    renderTone();
+  } catch (e) {
+    $("#tn-list").innerHTML = `<div class="err" style="padding:24px 0">불러오기 실패 · 잠시 후 다시 시도해 주세요</div>`;
+  }
+}
+
+for (const [id, key] of [["#tn-base", "base"], ["#tn-dir", "dir"]])
+  document.querySelectorAll(id + " button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(id + " button").forEach(x => x.classList.toggle("on", x === b));
+    tn[key] = b.dataset.v;
+    renderTone();
+  });
+$("#tn-q").oninput = e => { tn.q = e.target.value; renderTone(); };
+$("#tn-list").addEventListener("click", e => {
+  const b = e.target.closest(".tn-h");
+  if (b) { tn.open = tn.open === b.dataset.sym ? null : b.dataset.sym; renderTone(); }
+});
 
 try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`#tabs [data-tab="${t}"]`)?.click(); } catch (e) {}
 load();

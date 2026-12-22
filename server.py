@@ -707,6 +707,21 @@ def estimates_data():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def tone_data():
+    """실적 톤. 화면에 필요 없는 확인 기록은 뺀다."""
+    import tone
+    d = tone.load()
+    return {"updated": d["updated"], "items": [{"sym": s, **v} for s, v in d["items"].items()]}
+
+
+def tone_refresher():
+    """새 실적 발표문이 있는지 30분마다 확인 (회사별로는 6시간에 한 번)."""
+    import tone
+    while True:
+        safe(lambda: tone.collect(us_stocks()["rows"]), label="실적 톤")
+        time.sleep(1800)
+
+
 def estimates_refresher():
     """estimates.json이 12시간보다 오래됐으면 새로 모은다 (1시간마다 확인)."""
     import estimates
@@ -736,7 +751,7 @@ class Handler(SimpleHTTPRequestHandler):
         api = {"/data/market.json": market, "/data/newhigh.json": new_highs, "/data/macro.json": macro,
                "/data/news.json": news, "/data/kr.json": kr_board, "/data/stocks.json": stocks,
                "/data/us.json": us_board, "/data/us_stocks.json": us_stocks,
-               "/data/estimates.json": estimates_data}.get(self.path.split("?")[0])
+               "/data/estimates.json": estimates_data, "/data/tone.json": tone_data}.get(self.path.split("?")[0])
         if api:
             try:
                 body = json.dumps(api(), ensure_ascii=False).encode()
@@ -761,4 +776,5 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     import threading
     threading.Thread(target=estimates_refresher, daemon=True).start()
+    threading.Thread(target=tone_refresher, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

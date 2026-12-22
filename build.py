@@ -12,6 +12,7 @@ from pathlib import Path
 
 import estimates
 import server
+import tone
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "public"
@@ -57,6 +58,13 @@ def main():
             print(f"estimates: 실패, 기존 파일 유지 ({e}), {time.time() - t:.0f}초")
     if est.exists():
         shutil.copy(est, OUT / "data" / "estimates.json")
+
+    # 실적 톤: 확인할 때가 된 회사만 보고, 실패하면 기존 파일을 그대로 쓴다
+    try:
+        tone.collect(server.us_stocks()["rows"])
+    except Exception as e:
+        print(f"tone: 실패, 기존 파일 유지 ({e})")
+    write(OUT / "data" / "tone.json", server.tone_data())
 
     for name, fn in [("market", server.market), ("newhigh", server.new_highs), ("macro", server.macro),
                      ("news", server.news), ("kr", server.kr_board), ("stocks", server.stocks),
