@@ -10,6 +10,7 @@ import os
 import re
 import threading
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -91,8 +92,14 @@ def fetch(url):
         _next[0] = time.monotonic() + wait + 0.17
     time.sleep(wait)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        # SEC는 막은 이유를 페이지 제목에 적어 준다 (연락처 없음 / 요청 과다)
+        m = re.search(rb"<title>(.*?)</title>", e.read(5000), re.S)
+        why = m.group(1).decode("utf-8", "replace").strip() if m else e.reason
+        raise RuntimeError(f"{e.code} {why} [{url.split('?')[0]}]") from None
 
 
 # ---------------- 원문 → 문장 ----------------
@@ -301,6 +308,17 @@ def load():
     return {"version": VERSION, "updated": None, "checked": {}, "items": {}}
 
 
+def tickers():
+    """티커 → SEC 회사 번호(CIK). 큰 목록 파일이 막히면 같은 내용의 작은 목록을 쓴다."""
+    try:
+        d = json.loads(fetch("https://www.sec.gov/files/company_tickers.json"))
+        return {v["ticker"].upper(): v["cik_str"] for v in d.values()}
+    except RuntimeError as e:
+        print(f"  tone: {e} → ticker.txt로 다시 시도")
+        lines = fetch("https://www.sec.gov/include/ticker.txt").decode().splitlines()
+        return {t.upper(): int(c) for t, c in (ln.split("\t") for ln in lines if "\t" in ln)}
+
+
 def collect(rows, budget=BUDGET):
     """rows: server.us_stocks()의 종목들 (시총 큰 순). 확인할 때가 된 회사만 본다."""
     data, start = load(), time.time()
@@ -308,10 +326,9 @@ def collect(rows, budget=BUDGET):
     # 요청할 것이 없으면 SEC에 아예 접속하지 않는다
     if checked and len(checked) >= UNIVERSE * 0.9 and all(start - t < CHECK_SEC for t in checked.values()):
         return data
-    if not CONTACT:
-        raise RuntimeError("SEC_CONTACT(연락처 이메일)가 설정되지 않음")
-    ciks = {v["ticker"].upper(): v["cik_str"] for v in
-            json.loads(fetch("https://www.sec.gov/files/company_tickers.json")).values()}
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", CONTACT):
+        raise RuntimeError("SEC_CONTACT가 " + ("이메일 형식이 아님" if CONTACT else "설정되지 않음"))
+    ciks = tickers()
     uni, seen = {}, set()
     for r in rows:
         cik = ciks.get(r[0].replace(".", "-"))

@@ -54,6 +54,7 @@ jobs:
   # "No artifacts named github-pages" 오류가 나는 경우가 있었다.
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'  # 다른 브랜치는 모으기만 해 보고 배포하지 않는다
     runs-on: ubuntu-latest
     environment:
       name: github-pages
