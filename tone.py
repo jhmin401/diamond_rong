@@ -4,6 +4,7 @@ SEC 8-K(항목 2.02)에 첨부된 실적 발표문(EX-99)을 받아 단어 빈�
 AI를 쓰지 않고 정해 둔 단어 목록으로 세므로 비꼼·맥락까지 읽지는 못한다.
 회사마다 6시간에 한 번 새 발표가 있는지 보고, 새 발표가 있을 때만 원문을 받는다.
 """
+import gzip
 import html as htmllib
 import json
 import os
@@ -27,7 +28,7 @@ MIN_WORDS = 200      # 이보다 짧으면 실적 발표문으로 보지 않는�
 # SEC 문서 서버는 자동 접속 도구에 연락처(이메일)를 요구하고, 없으면 403으로 막는다.
 # 저장소가 공개라 코드에 적지 않고 환경 변수로 받는다 (GitHub에서는 저장소 Secret "SEC_CONTACT")
 CONTACT = os.environ.get("SEC_CONTACT", "").strip()
-UA = f"personal-market-dashboard/1.0 {CONTACT}".strip()
+UA = f"Personal Market Dashboard {CONTACT}".strip()  # SEC가 안내하는 형식: 이름 이메일
 
 # (정규식, 한글 이름, 성격: 1 긍정 · -1 부정 · 0 주제)
 TERMS = [(re.compile(rf"\b(?:{p})\b", re.I), ko, pol) for p, ko, pol in [
@@ -91,13 +92,17 @@ def fetch(url):
         wait = max(0.0, _next[0] - time.monotonic())
         _next[0] = time.monotonic() + wait + 0.17
     time.sleep(wait)
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
-            return r.read()
+            body = r.read()
+            return gzip.decompress(body) if r.headers.get("Content-Encoding") == "gzip" else body
     except urllib.error.HTTPError as e:
         # SEC는 막은 이유를 페이지 제목에 적어 준다 (연락처 없음 / 요청 과다)
-        m = re.search(rb"<title>(.*?)</title>", e.read(5000), re.S)
+        body = e.read()
+        if e.headers.get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        m = re.search(rb"<title>(.*?)</title>", body, re.S)
         why = m.group(1).decode("utf-8", "replace").strip() if m else e.reason
         raise RuntimeError(f"{e.code} {why} [{url.split('?')[0]}]") from None
 
