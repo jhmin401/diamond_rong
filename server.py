@@ -854,6 +854,11 @@ def tone_data():
     return {"updated": d["updated"], "items": [{"sym": s, **v} for s, v in d["items"].items()]}
 
 
+def highlights_data():
+    """발표문 핵심 문구. 종목별 [한국어, 영어 원문]"""
+    return json.loads((BASE / "highlights.json").read_text(encoding="utf-8"))
+
+
 def tone_refresher():
     """새 실적 발표문이 있는지 30분마다 확인 (회사별로는 6시간에 한 번)."""
     import tone
@@ -892,6 +897,7 @@ class Handler(SimpleHTTPRequestHandler):
                "/data/news.json": news, "/data/kr.json": kr_board, "/data/stocks.json": stocks,
                "/data/us.json": us_board, "/data/us_stocks.json": us_stocks,
                "/data/estimates.json": estimates_data, "/data/tone.json": tone_data,
+               "/data/highlights.json": highlights_data,
                "/data/earnings.json": earnings_history}.get(self.path.split("?")[0])
         if api:
             try:

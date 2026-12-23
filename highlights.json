@@ -1,0 +1,1619 @@
+{
+"AAPL": {
+"d": "2026-11-02",
+"hl": [
+[
+"9월 분기 사상 최대 매출 1,145억 달러(+12%), 아이폰은 9월 분기 최고·서비스는 역대 최고",
+"Today, Apple is proud to report a September quarter revenue record of $114.5 billion, up 12 percent from a year ago, with iPhone reaching a September quarter record and Services reaching an all-time high, capping off our best fiscal year ever"
+],
+[
+"2026 회계연도 매출 4,790억 달러로 사상 최대, EPS 두 자릿수 성장",
+"Our record September quarter capped off a strong fiscal 2026, with all-time record revenue of $479 billion and double-digit EPS growth"
+]
+]
+},
+"MSFT": {
+"d": "2026-10-28",
+"hl": [
+[
+"클라우드 매출 639억 달러, 성장률이 30%로 빨라짐",
+"We delivered a strong start to the fiscal year with Microsoft Cloud revenue of $63.9 billion, with growth accelerating to 30% (up 31% in constant currency) year-over-year"
+],
+[
+"매출·영업이익·EPS 모두 예상 상회",
+"Results exceeded expectations across revenue, operating income, and earnings per share."
+]
+]
+},
+"NVDA": {
+"d": "2026-11-17",
+"hl": [
+[
+"중국 데이터센터 컴퓨팅 매출은 전망에 넣지 않음",
+"NVIDIA is not assuming any Data Center compute revenue from China in its outlook."
+]
+]
+},
+"AMZN": {
+"d": "2026-10-29",
+"hl": [
+[
+"AWS 매출 39% 이상 성장, 2027·2028년 모두 40% 넘는 성장 예상",
+"Our AWS investment in functionality and infrastructure is working, with over 39% year-over-year revenue growth in Q3 ($184 billion revenue run rate) and projected revenue growth rates of over 40% both in 2027 and in 2028"
+],
+[
+"4분기 광고 매출은 10%대 후반 성장 예상",
+"We expect year-over-year advertising revenue to grow in the high teens in fourth quarter 2026."
+]
+]
+},
+"GOOGL": {
+"d": "2026-10-28",
+"hl": [
+[
+"구글 클라우드 매출 307억 달러, 103% 늘며 사상 최대 성장",
+"Google Cloud delivered record growth as revenues increased 103% to $30.7 billion, led by strong growth in Google Cloud Platform (GCP) across enterprise AI infrastructure and enterprise AI solutions, as well as core GCP services."
+],
+[
+"알파벳 전체 매출 25% 성장, 사업 전반에 모멘텀",
+"Our deep full stack approach is driving momentum across the business, with Alphabet revenues growing 25% year-over year."
+]
+]
+},
+"AVGO": {
+"d": "2026-12-09",
+"hl": [
+[
+"강한 성장이 1분기에도 이어져 AI 반도체 매출 260억 달러 예상",
+"The robust growth continues in Q1 2027, and we expect AI semiconductor revenue of $26.0 billion."
+],
+[
+"4분기 AI 반도체 매출 223억 달러, 245% 증가",
+"In Q4, AI semiconductor revenue of $22.3 billion increased 245% year-over-year"
+]
+]
+},
+"META": {
+"d": "2026-10-21",
+"hl": [
+[
+"2027년 연간 매출 전망은 내지 않지만, 내년 내내 강한 성장을 이어갈 위치에 있음",
+"Looking ahead, although we are not providing a full-year 2027 revenue outlook, the benefits our AI investments are delivering to the core business, combined with emerging opportunities from model advances and product launches, position us to sustain strong overall revenue growth throughout 2027."
+],
+[
+"리얼리티랩스 손실은 내년 약 150억 달러로 축소 예상, 투자는 AI로 재배분",
+"Separately, we remain focused on improving Reality Labs profitability and expect losses to narrow next year to around $15 billion as we reallocate investment toward other priority areas, primarily AI."
+]
+]
+},
+"TSLA": {
+"d": "2026-10-21",
+"hl": [
+[
+"여러 시장의 수요가 강해 공장 증산에 집중, 베를린 공장은 생산 신기록",
+"Given the strong demand we are seeing across various markets, we remain focused on increasing production across our factories and attained record production at Gigafactory Berlin."
+],
+[
+"오스틴 로보택시 운행 시간은 오전 6시~자정, 차량을 늘려 대기 시간 단축 예상",
+"Operating hours in Austin are now 6am to midnight, and we expect to reduce wait times via increased fleet supply and improvement of Robotaxi orchestration algorithms."
+]
+]
+},
+"LLY": {
+"d": "2026-10-29",
+"hl": [
+[
+"예상을 웃도는 분기로 연간 전망 상향",
+"Lilly had another strong quarter, exceeding our prior expectations and allowing us to raise our full-year outlook"
+],
+[
+"미국 매출 151억 달러(+34%), 물량은 41% 늘고 실현 가격은 7% 하락",
+"Revenue in the U.S. increased 34% to $15.1 billion, driven by a 41% increase in volume, partially offset by a 7% decrease in realized prices."
+]
+]
+},
+"MU": {
+"d": "2026-12-17",
+"hl": [
+[
+"매출·EPS 모두 사상 최대이자 가이던스 상단 초과, 다음 분기도 신기록 예상",
+"Micron delivered record revenue and EPS in fiscal Q1, both exceeding the high end of our guidance ranges, and we expect another record quarter in fiscal Q2"
+]
+]
+},
+"WMT": {
+"d": "2026-11-19",
+"hl": [
+[
+"연간 매출 4.9~5.2%, 조정 영업이익 8.0~8.6% 성장 예상",
+"Net sales for FY27 are expected to grow 4.9% to 5.2% and adjusted operating income to grow 8.0% to 8.6%, all in constant currency (\"cc\")1."
+],
+[
+"연간 조정 EPS 2.84~2.89달러 예상",
+"Adjusted EPS1 is expected to be $2.84 to $2.89 for FY27."
+]
+]
+},
+"AMD": {
+"d": "2026-11-03",
+"hl": [
+[
+"데이터센터 매출이 거의 두 배로 늘며 가이던스 상단을 넘는 사상 최대 분기",
+"We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year"
+],
+[
+"Instinct·EPYC 수요가 계속 강해져 4분기 성장 추가 가속 예상",
+"Demand for our Instinct and EPYC products continued to strengthen, and we expect growth to accelerate further in the fourth quarter as we scale Helios and 'Venice' production."
+]
+]
+},
+"V": {
+"d": "2026-10-27",
+"hl": [
+[
+"연간 순매출 460억 달러로 사상 최대(+15%)",
+"We achieved record net revenue of $46 billion, up 15%, the strongest growth in over 15 years excluding the post-pandemic recovery and acquisitions."
+]
+]
+},
+"JPM": {
+"d": "2026-10-13",
+"hl": [
+[
+"카드 부문은 강한 수요로 견조한 성장 지속",
+"Additionally, growth continued to be robust in Card, with strong demand for our set of products."
+],
+[
+"\"관리 가능할 수 있지만, 다양한 결과에 대비하고 있다\"",
+"These forces may be manageable, but we remain prepared for a wide range of outcomes."
+]
+]
+},
+"XOM": {
+"d": "2026-10-30",
+"hl": [
+[
+"화학 부문은 역대 최고 가동 안정성과 북미 원료 우위로 이익 개선",
+"Chemical Products earnings improved on record reliability and increased North American feed advantage."
+],
+[
+"특수제품 부문도 기유 마진 상승으로 이익 개선",
+"Specialty Products earnings improved with higher basestock margins."
+]
+]
+},
+"MA": {
+"d": "2026-10-29",
+"hl": [
+[
+"순매출 14% 성장한 또 한 번의 강한 분기",
+"Another strong quarter for Mastercard, delivering net revenue growth of 14%."
+],
+[
+"구조조정 비용 등으로 영업비용은 11% 증가",
+"Total operating expenses increased 11% as compared to 2025, primarily due to higher general and administrative expenses which included a restructuring charge in the first quarter of 2026, partially offset by lower litigation provisions."
+]
+]
+},
+"CSCO": {
+"d": "2026-11-12",
+"hl": [
+[
+"지속 가능한 성장과 꾸준한 주주환원에 집중",
+"Looking ahead, we remain focused on delivering durable growth and driving continued capital returns."
+]
+]
+},
+"JNJ": {
+"d": "2026-10-13",
+"hl": [
+[
+"집중 투자로 2020년대 말 두 자릿수 성장이 더 뚜렷하게 보임",
+"This progress, together with strategic investments in high-growth areas, gives us clearer line of sight to double-digit growth by the end of the decade."
+],
+[
+"강한 3분기 실적은 포트폴리오의 모멘텀이 빨라지고 있음을 반영",
+"Johnson & Johnson's strong third-quarter performance and increased sequential growth reflect the accelerating momentum of our focused portfolio"
+]
+]
+},
+"ABBV": {
+"d": "2026-10-30",
+"hl": [
+[
+"연간 조정 EPS 전망을 13.95~13.99달러로 상향",
+"AbbVie is raising its adjusted diluted EPS guidance for the full year 2026 from $13.76 - $13.96 to $13.95 - $13.99, which includes an unfavorable impact of $0.69 per share related to acquired IPR&D and milestones expense incurred year-to-date through the third quarter 2026."
+],
+[
+"강한 전망과 모멘텀을 근거로 가이던스와 분기 배당을 함께 인상",
+"Given our strong outlook and significant momentum, we are once again increasing AbbVie's full-year guidance and raising our quarterly dividend."
+]
+]
+},
+"PLTR": {
+"d": "2026-11-02",
+"hl": [
+[
+"전체 매출 96%, 미국 민간 매출 148% 성장",
+"Witness our third quarter results: overall revenue soared 96% year-over-year, U.S. commercial revenue grew 148% year-over-year and 29% sequentially, and aggregate U.S. revenue grew 119% year-over-year."
+],
+[
+"연간 매출 성장률 가이던스를 91%로 상향",
+"Comm Revenue Growth of 148% Y/Y and Revenue Growth of 96% Y/Y; Raises FY 2026 Revenue Guidance to 91% Y/Y Growth and U.S."
+]
+]
+},
+"PANW": {
+"d": "2026-11-18",
+"hl": [
+[
+"위협 환경과 수요를 고려해 연간 가이던스를 크게 상향",
+"Given the current threat environment and demand we see ahead of us, we are materially raising our full year guidance."
+],
+[
+"보안이 확보된 오픈웨이트 모델 제공을 위해 Applied Compute 인수 의향 발표",
+"To that end, we are pleased to announce our intent to acquire Applied Compute, which will allow us to deliver secure open weight models to our customers and accelerate the adoption of enterprise AI."
+]
+]
+},
+"CVX": {
+"d": "2026-10-30",
+"hl": [
+[
+"미국 상류 생산이 5분기 연속 하루 200만 배럴 초과, 정유 처리량은 사상 최대",
+"In the United States, for third quarter 2026, upstream production exceeded 2 million barrels of oil equivalent per day for the fifth consecutive quarter, the company's refineries achieved record crude throughput, and new production records were achieved for assets in the Eastern Mediterranean, and Australia."
+],
+[
+"베네수엘라 사업 조건 개선, 5년간 생산을 두 배 이상으로 늘릴 가능성",
+"Improved commercial terms and expanded acreage in Venezuela, supporting future investments and the potential to more than double production over the next five years."
+]
+]
+},
+"PG": {
+"d": "2026-10-22",
+"hl": [
+[
+"지정학·경제적 어려움은 이어지겠지만 연간 가이던스 달성 궤도에 있음",
+"While we expect there will continue to be geopolitical and economic challenges, this strong start keeps us on track to deliver within our guidance ranges for organic sales growth, core EPS growth and free cash flow productivity for the fiscal year."
+],
+[
+"원자재·에너지·운송비 상승으로 약 14억 달러(세후)의 비용 부담 예상",
+"P&G now expects a commodity cost headwind of approximately $1.4 billion after tax driven by higher raw materials, energy and transportation costs, $300 million after-tax from higher net interest expense, $150 million after-tax from lower non-operating income and $50 million after-tax from unfavorable foreign exchange rates."
+]
+]
+},
+"ORCL": {
+"d": "2026-12-14",
+"hl": [
+[
+"2030 회계연도 매출 2,250억 달러 이상 전망 유지(연평균 35% 이상 성장)",
+"Oracle continues to expect total revenue of $225 billion or more in fiscal year 2030, representing a compound annual growth rate of more than 35% from fiscal 2026 through fiscal 2030."
+],
+[
+"하반기 잉여현금흐름은 약 -50억 달러 예상",
+"Based on the timing of capital expenditures, customer prepayments and vendor financing, the company expects free cash flow in the second half of fiscal 2027 (2H FY27) to be approximately negative $5 billion."
+]
+]
+},
+"KO": {
+"d": "2026-10-27",
+"hl": [
+[
+"이어지는 모멘텀으로 수정된 연간 가이던스에 자신감",
+"Our results this quarter demonstrate our system's sustained momentum, giving us confidence in our updated full year guidance"
+],
+[
+"주스·유제품·식물성 음료는 EMEA 감소로 제자리",
+"Juice, value-added dairy and plant-based beverages was even, as growth in Asia Pacific, Latin America and North America was offset by a decline in EMEA."
+]
+]
+},
+"GE": {
+"d": "2026-10-20",
+"hl": [
+[
+"2026년 가이던스 전면 상향, 2027년 상업 서비스는 10%대 초반 성장 예상",
+"We are raising our 2026 guidance across the board, and we now expect 2027 commercial services to grow low-double-digits supported by our over $170 billion commercial services backlog."
+],
+[
+"주문 49%, 매출 18%, EPS 36% 증가",
+"We delivered strong results this quarter as solid demand drove orders up 49%, with strength in commercial services up 23%, total revenue up 18% and EPS up 36%."
+]
+]
+},
+"HD": {
+"d": "2026-11-17",
+"hl": [
+[
+"3분기 실적이 예상을 웃돎",
+"Results in the third quarter exceeded our expectations."
+],
+[
+"변화가 많은 환경에서도 시장점유율 확대",
+"Our associates' strong engagement and exceptional execution, combined with our continued investments across the business, enabled us to grow market share in a dynamic environment"
+]
+]
+},
+"BAC": {
+"d": "2026-10-14",
+"hl": [
+[
+"예금·자산관리 자금·소비 활동 증가가 견조한 이익을 뒷받침",
+"Our momentum, reflected in growth in client deposits, wealth flows and consumer activity, supported solid earnings, balance-sheet growth and long-term shareholder value."
+]
+]
+},
+"INTC": {
+"d": "2026-10-29",
+"hl": [
+[
+"PC 둔화는 최소 내년 상반기까지 이어질 전망, 다른 사업 기회는 낙관",
+"Looking ahead, we see the PC slowdown continuing at least through the first half of next year, but we remain optimistic about the opportunities across our broader portfolio, and we will continue making disciplined investments in capacity and working capital to increase supply and support future growth."
+],
+[
+"매출·마진·EPS 모두 가이던스 상회, 데이터센터 성장률은 15년 만에 최고",
+"Revenue, gross margin and earnings per share exceeded guidance, including our strongest data center revenue growth in 15 years"
+]
+]
+},
+"UNH": {
+"d": "2026-10-13",
+"hl": [
+[
+"연간 조정 순이익 전망은 주당 최소 20.50달러",
+"The company now expects full year 2026 adjusted net earnings of at least $20.50 per share, incorporating experience through the third quarter 2026."
+]
+]
+},
+"ANET": {
+"d": "2026-11-03",
+"hl": [
+[
+"매출 36.6억 달러(+58.5%), 상장 이후 가장 높은 성장률",
+"Delivered total revenues in Q3 2026 of approximately $3.66 billion, exceeding guidance of $3.3 billion while growing 58.5%, the highest year-over-year revenue growth since our IPO."
+],
+[
+"생성형·에이전트 AI 시대에 회사의 중요성이 커지고 있음",
+"This strong momentum across customer sectors highlights our increased relevance for the generative and agentic AI era."
+]
+]
+},
+"RTX": {
+"d": "2026-10-20",
+"hl": [
+[
+"연간 매출·EPS·잉여현금흐름 전망을 다시 상향",
+"Given our performance year to date, we are again raising our full year outlook for adjusted sales,* adjusted EPS,* and free cash flow.* We remain focused on increasing output, optimizing our cost structure, and investing in new technologies to support our customers and drive continued growth."
+],
+[
+"신규 수주 810억 달러 이상, 수주잔고 3,400억 달러로 사상 최대",
+"Demand for our products remains robust with over $81 billion of new commercial and defense awards, resulting in a record backlog of $340 billion"
+]
+]
+},
+"PM": {
+"d": "2026-10-21",
+"hl": [
+[
+"물량 증가, 두 자릿수 영업이익 성장, 강한 마진 확대를 모두 달성",
+"We delivered another excellent quarter, with growing total volumes, double-digit organic operating income growth and robust margin expansion"
+],
+[
+"6년 연속 물량 성장을 향해 순항",
+"With continued strong offtake momentum for our smoke-free brands and the exceptional results of our combustible business, we are in a strong position to continue delivering best-in-class performance, and firmly on track for a sixth consecutive year of volume growth."
+]
+]
+},
+"TXN": {
+"d": "2026-10-21",
+"hl": [
+[
+"매출 전년 대비 28% 증가, 산업·자동차·데이터센터 고르게 성장",
+"Revenue increased 11% sequentially and 28% from the same quarter a year ago with continued broad growth in industrial, automotive and data center."
+]
+]
+},
+"TMO": {
+"d": "2026-10-21",
+"hl": [
+[
+"매출 121.4억 달러, 9% 성장",
+"Revenue for the third quarter of 2026 grew 9% to $12.14 billion, versus $11.12 billion in the same quarter of 2025."
+],
+[
+"\"훌륭한 2026년을 달성할 위치에 있다\"",
+"Looking ahead, we're well positioned to deliver an excellent 2026 as we continue to drive long-term value creation for all of our stakeholders and build an even brighter future for our company."
+]
+]
+},
+"CAT": {
+"d": "2026-10-29",
+"hl": [
+[
+"강한 주문과 사상 최대 수주잔고",
+"Our third-quarter results reflect the durability of our end markets, with strong order rates and a record backlog"
+],
+[
+"3분기 영업이익에 관세 환급 1억 2,800만 달러가 포함됨",
+"Operating profit in the third quarter of 2026 included $128 million of International Emergency Economic Power Act (IEEPA) tariff recoveries."
+]
+]
+},
+"IBM": {
+"d": "2026-10-21",
+"hl": [
+[
+"연간 매출 4~5% 성장 전망 유지, 잉여현금흐름은 10억 달러 이상 증가 예상",
+"For the full year, we continue to expect constant currency revenue growth in the range of four-to-five percent, and we now expect free cash flow to increase by more than $1 billion year-over-year."
+],
+[
+"전반적인 수요와 실행력으로 성장 가속",
+"Demand across our portfolio combined with strong operational execution led to accelerated growth and solid operating pre-tax margin expansion in the quarter"
+]
+]
+},
+"MS": {
+"d": "2026-10-14",
+"hl": [
+[
+"순매출 203억 달러, EPS 3.03달러의 강한 분기",
+"Morgan Stanley reported another strong quarter with net revenues of $20.3 billion, EPS of $3.03 and a ROTCE of 22.6%."
+],
+[
+"자산관리 매출 사상 최대, 신규 순자산 2,320억 달러 유입",
+"Institutional Securities benefited from global strength, led by our Equity franchise, and Wealth Management reported record revenues and added $232 billion in net new assets and $80 billion in fee-based flows."
+]
+]
+},
+"CRWD": {
+"d": "2026-11-23",
+"hl": [
+[
+"강한 모멘텀으로 연간 전망을 크게 상향",
+"Our strong business momentum gives us the confidence to significantly raise our full-year outlook."
+],
+[
+"지스케일러(Zscaler) 인수 의향, 주당 잉여현금흐름에 즉시 기여 예상",
+"I am also incredibly excited about our intent to acquire Zscaler, which we expect will be significantly and immediately accretive to free cash flow per share upon close before factoring any synergies."
+]
+]
+},
+"NFLX": {
+"d": "2026-10-20",
+"hl": [
+[
+"2026년 광고 매출 전망을 약 30억에서 27억 달러로 낮춤, 구독 매출은 예상 상회",
+"This is 0.2% below the mid-point of our prior 2026 revenue forecast range - while subscription revenue growth has outperformed our expectations, we currently expect 2026 ad revenue of ~$2.7B vs. approximately $3B previously (due to slightly slower than expected rollout of some ad product capabilities)."
+],
+[
+"4분기 매출 134억 달러(+12%) 예상",
+"In Q4, we expect revenue of $13.4 billion, which represents year over year growth of 12% (or 11% F/X neutral) driven by growth in memberships, pricing, and ad revenue."
+]
+]
+},
+"AMGN": {
+"d": "2026-11-03",
+"hl": [
+[
+"상업 포트폴리오와 후기 임상 파이프라인을 근거로 다음 10년까지 지속 성장 자신",
+"The strength of our commercial portfolio, combined with important clinical advances and a promising late-stage pipeline, reinforces our confidence in Amgen's ability to deliver durable growth well into the next decade."
+]
+]
+},
+"AMAT": {
+"d": "2026-11-12",
+"hl": [
+[
+"사상 최대 연간 실적, 반도체 장비 사업은 2026년 40% 이상 성장 궤도",
+"Applied Materials delivered record results in fiscal 2026, and we are on track to grow our Semiconductor Systems business more than 40 percent in our calendar 2026"
+],
+[
+"8년여 만에 최대 규모의 분기 자사주 매입",
+"We generated record quarterly free cash flow of $2.6 billion and distributed over $2.4 billion to shareholders, including the largest quarterly share buyback in more than eight years."
+]
+]
+},
+"LRCX": {
+"d": "2026-10-21",
+"hl": [
+[
+"AI 수요에 힘입어 매출·이익·EPS 모두 사상 최대",
+"With AI driving higher semiconductor demand and greater device complexity, our focus on operational execution helped Lam deliver record revenue, profit, and earnings per share in the September quarter"
+],
+[
+"장비 시장보다 빠르게 성장할 역량 강화",
+"Our strategic investments in technology inflections and manufacturing capacity are paying off, strengthening our ability to outgrow the wafer fabrication equipment market as the industry expands."
+]
+]
+},
+"WFC": {
+"d": "2026-10-13",
+"hl": [
+[
+"폭넓은 성장, 이익 증가, 수익률 개선",
+"Our third quarter results reflect broad-based growth, higher earnings, and stronger returns."
+],
+[
+"고금리·고유가·물가가 위험 요인이지만 AI 투자와 고용이 더 크게 작용",
+"While higher interest rates, higher oil prices and persistent inflation create risks to the economy, strong positive forces such as the investment in AI infrastructure, high employment levels and consistent wage growth continue to outweigh the risks,\" Scharf added."
+]
+]
+},
+"LIN": {
+"d": "2026-10-29",
+"hl": [
+[
+"매출 94억 달러, EPS 4.59달러로 모두 사상 최대",
+"Linde's financial performance continued to improve in the third quarter, with record sales of $9.4 billion and record EPS of $4.59, alongside strong operating cash flow of $3.2 billion."
+],
+[
+"4분기 조정 EPS 4.40~4.50달러(+5~7%) 예상",
+"For the fourth quarter of 2026, Linde expects adjusted diluted earnings per share in the range of $4.40 to $4.50, up 5% to 7% versus prior-year quarter, with no expected impact from foreign currency translation."
+]
+]
+},
+"SHOP": {
+"d": "2026-11-03",
+"hl": [
+[
+"매출 32% 성장, 잉여현금흐름 마진 22%",
+"Shopify achieved 32% revenue growth (32% in constant currency) and a 22% free cash flow margin."
+]
+]
+},
+"DIS": {
+"d": "2026-11-17",
+"hl": [
+[
+"조정 EPS 두 자릿수 성장 전망 유지(53주차 효과 제외)",
+"Adjusted EPS: We continue to expect double-digit growth in adjusted EPS, excluding the impact of the 53rd week."
+],
+[
+"미국 파크의 해외 방문객 감소는 이어졌지만 3분기보다 완화",
+"We continued to see headwinds from lower international attendance at our domestic parks in the quarter, but as expected, those headwinds moderated from the year-over-year impact observed in the third quarter."
+]
+]
+},
+"DELL": {
+"d": "2026-11-24",
+"hl": [
+[
+"연간 매출 2,020억 달러(+78%) 사상 최대 예상",
+"We expect record full-year revenue of $202 billion, up 78%."
+],
+[
+"자사주 매입 한도 250억 달러 확대",
+"We've generated record year-to-date cash flow from operations of $10.8 billion, and the Board approved a $25 billion increase to our repurchase authorization, reflecting confidence in long-term value creation."
+]
+]
+},
+"VZ": {
+"d": "2026-10-26",
+"hl": [
+[
+"3분기 연속 연간 가이던스 상향",
+"With these strong results and the underlying performance of the business, Verizon raised its full-year guidance for the third consecutive quarter."
+],
+[
+"잉여현금흐름 성장률 전망을 9~10%에서 약 12%로 상향",
+"Free cash flow¹: expected to approach 12.0 percent growth year-over-year, up from 9.0 to 10.0 percent."
+]
+]
+},
+"AXP": {
+"d": "2026-10-23",
+"hl": [
+[
+"연간 EPS 가이던스를 18.30~18.60달러로 상향",
+"Given our performance year-to-date, we are raising our full-year EPS guidance to between $18.30 and $18.60 ($17.60-$17.90 adjusted),4 and we're on track to deliver another year of 10 percent revenue growth."
+],
+[
+"매출 9% 성장, 신용 건전성도 우수",
+"We had another strong quarter, delivering 9 percent revenue growth and EPS of $5.42, or $4.68 adjusted, up 13 percent year-over-year.1 Our business momentum continues, with strength in billings, new acquisitions and Card Member retention, and excellent credit quality."
+]
+]
+},
+"MCD": {
+"d": "2026-11-04",
+"hl": [
+[
+"미국 동일매장 매출은 방문객 감소로 소폭 하락",
+"U.S.: Comparable sales declined slightly as negative comparable guest counts were largely offset by positive check growth."
+],
+[
+"가격 대응 이후 미국 실적이 분기 중 개선",
+"In the U.S., we're encouraged by improvement as the quarter progressed following our intervention on value"
+]
+]
+},
+"GILD": {
+"d": "2026-10-29",
+"hl": [
+[
+"기본 사업 성장률이 10여 년 만에 최고",
+"Gilead delivered an exceptional third quarter, with our strongest year-over-year base business growth in more than a decade, reflecting the strength, breadth and durability of our business"
+],
+[
+"기본 사업 매출 가이던스를 또 상향, 올해 누적 16억 달러 상향",
+"Our performance enabled us to raise our full year base business revenue guidance again this quarter, bringing the total increase to $1.6 billion since the start of 2026."
+]
+]
+},
+"APH": {
+"d": "2026-10-28",
+"hl": [
+[
+"매출과 조정 EPS 모두 사상 최대, 가이던스 상단 초과",
+"We are pleased to have closed the third quarter of 2026 with record sales and Adjusted Diluted EPS, both exceeding the high end of our guidance"
+],
+[
+"CommScope 사업 연간 매출 51억 달러 예상",
+"In addition, given the continued better-than-expected performance of the CommScope business, Amphenol now expects the business to generate full-year sales of $5.1 billion and to be $0.18 accretive to the Company's Adjusted Diluted EPS in 2026 which is reflected in our outlook."
+]
+]
+},
+"KLAC": {
+"d": "2026-10-28",
+"hl": [
+[
+"모든 핵심 지표가 가이던스 중간값 상회, 하반기 성장 가속 확인",
+"KLA's September quarter beat the midpoint of guidance across all key metrics, demonstrating the accelerated growth we expected for the second half of calendar 2026"
+]
+]
+},
+"PEP": {
+"d": "2026-10-08",
+"hl": [
+[
+"유기적 매출 성장 가속, 음료와 스낵 모두 물량 증가",
+"Our third-quarter results featured strong net revenue growth, an acceleration in organic revenue growth with organic volume growth across both global beverages and convenient foods."
+],
+[
+"북미 실적 개선을 위해 혁신·브랜드 투자 확대",
+"Looking ahead, we remain focused on building upon the strength of the International business while acting with urgency to sustainably improve our performance in North America through more investments in innovation, effective brand building, and sharper marketplace execution by channel."
+]
+]
+},
+"WELL": {
+"d": "2026-10-26",
+"hl": [
+[
+"연간 정상화 FFO 가이던스를 주당 6.47~6.53달러로 상향",
+"We also increased the guidance range of full year normalized FFO attributable to common stockholders to a range of $6.47 to $6.53 per diluted share from the previous range of $6.36 to $6.44."
+]
+]
+},
+"ABT": {
+"d": "2026-10-21",
+"hl": [
+[
+"연간 조정 EPS 가이던스를 5.50~5.55달러로 좁힘(중간값 유지)",
+"Abbott reaffirms the midpoint of previously provided full-year 2026 adjusted diluted EPS guidance range and tightens the range to $5.50 to $5.55."
+],
+[
+"연간 비교 매출 성장률 약 6% 예상",
+"Abbott projects full-year 2026 comparable sales growth to be approximately 6.0 percent1."
+]
+]
+},
+"C": {
+"d": "2026-10-13",
+"hl": [
+[
+"올해 수익률 목표 초과 예상, 단기 목표는 11~13%",
+"We expect to exceed this year's return target, even as we pull forward investments toward our 11-13% near-term goal —the next waypoints on our path to sustainable returns of 14-15%,\" Ms."
+],
+[
+"대손충당금 26억 달러, 거시 전망 변화와 대출 성장 반영",
+"Citigroup provision for credit losses was $2.6 billion, reflecting $2.2 billion of net credit losses and a net reserve build of $369 million, driven by changes in the macroeconomic outlook and portfolio growth."
+]
+]
+},
+"TMUS": {
+"d": "2026-10-28",
+"hl": [
+[
+"영업현금흐름 전망을 287~288억 달러로 상향",
+"Net cash provided by operating activities, including net payments for UScellular merger-related costs, is now expected to be between $28.7 billion and $28.8 billion, an increase at the midpoint from prior guidance of $28.4 billion to $28.8 billion."
+],
+[
+"\"최고의 네트워크·가치·경험이 지속적이고 수익성 있는 성장을 이끈다\"",
+"Q3 marked another strong quarter and is further proof that our winning formula of the best network, best value, and best experiences drives durable and profitable growth"
+]
+]
+},
+"BLK": {
+"d": "2026-10-14",
+"hl": [
+[
+"액티브 660억 달러, iShares 1,350억 달러 순유입",
+"Our track record of strong investment performance drove $66 billion of active net inflows, led by our fixed income and systematic franchises. iShares generated $135 billion of net inflows, diversified across categories and global product lines."
+],
+[
+"모멘텀이 빨라지는 가운데 계절적으로 가장 강한 4분기 진입",
+"We're entering our seasonally strongest fourth quarter with accelerating momentum, and a broad pipeline spanning whole portfolio, private markets, retirement, and our international platforms."
+]
+]
+},
+"ADI": {
+"d": "2026-11-24",
+"hl": [
+[
+"사상 최대 실적으로 회계연도 마감",
+"ADI closed fiscal 2026 with record performance, demonstrating the continued strength of our business model"
+],
+[
+"AI가 성장을 이끌지만, 성장의 3분의 2 이상은 AI 외 분야에서 나옴",
+"While AI infrastructure investments are driving tremendous growth across our data center and ATE businesses, more than two-thirds of our growth in fiscal 2026 came from non-AI-centric market opportunities."
+]
+]
+},
+"DE": {
+"d": "2026-11-25",
+"hl": [
+[
+"주요 시장의 불확실성이 이어져 전망 범위를 넓게 제시",
+"Given continued uncertainty in key end markets, our outlook reflects a wider range of outcomes."
+],
+[
+"4분기 매출은 2% 감소, 연간으로는 4% 증가",
+"Worldwide net sales and revenues decreased 2%, to $12.115 billion, for the fourth quarter of 2026 and increased 4%, to $47.704 billion, for the full year."
+]
+]
+},
+"NEE": {
+"d": "2026-10-21",
+"hl": [
+[
+"2032년까지 조정 EPS 연 8% 이상 성장 예상",
+"We expect to grow adjusted earnings per share at a compound annual growth rate of 8%+ through 2032 and are targeting the same from 2032 through 2035, all off the 2025 base."
+],
+[
+"3분기 조정 EPS 9.7% 증가",
+"NextEra Energy delivered strong third-quarter results, with adjusted earnings per share increasing 9.7% year-over-year, reflecting continued strong financial and operational performance at both FPL and NextEra Energy Resources"
+]
+]
+},
+"UNP": {
+"d": "2026-10-22",
+"hl": [
+[
+"사상 최대 재무 실적 달성",
+"We executed at a consistently high level, enabling record financial results and further reinforcing our position as the industry leader."
+],
+[
+"본업 영업비율은 개선됐지만 높은 유가가 부담",
+"Operating ratio improvement from core business; reported operating ratio challenged by high fuel prices."
+]
+]
+},
+"DHR": {
+"d": "2026-10-21",
+"hl": [
+[
+"연간 조정 EPS 가이던스를 8.57~8.62달러로 상향",
+"For full year 2026, the Company is increasing its full year adjusted diluted net earnings per common share guidance to a range of $8.57 to $8.62 versus previous guidance of $8.45 to $8.60."
+],
+[
+"호흡기 매출 감소가 약 1.5%포인트 부담, 핵심 매출은 약 3% 성장 예상",
+"We expect respiratory revenue to be an approximately 150 basis point headwind, resulting in core revenue growth of approximately 3.0%."
+]
+]
+},
+"APP": {
+"d": "2026-11-04",
+"hl": [
+[
+"매출 21.8억 달러(+55%), 순이익 14.4억 달러(+72%)로 3분기 사상 최대",
+"AppLovin posted record third quarter earnings: net income grew 72% year-over-year to $1.44 billion on record revenue of $2.18 billion, up 55% year-over-year, with industry-leading 66% net income margin and 84% Adjusted EBITDA margin."
+],
+[
+"자사주 매입 한도 32억 달러 확대",
+"Given continued confidence in the Company's future, our board of directors approved an increase to our share repurchase authorization of $3.2 billion, bringing our total current share repurchase authorization to $3.6 billion as of the end of October."
+]
+]
+},
+"SCHW": {
+"d": "2026-10-15",
+"hl": [
+[
+"EPS 1.62달러로 사상 최대, 이익 29% 성장",
+"Our diversified business model, continued focus on meeting clients' evolving needs, and industry leading scale combined to drive year-over-year GAAP earnings growth of 29% to a record $1.62, or $1.69 on an adjusted (1) basis."
+],
+[
+"신규 계좌 120만 개, 핵심 순신규자산 1,904억 달러",
+"During the third quarter, clients opened 1.2 million new brokerage accounts and entrusted Schwab with $190.4 billion in core net new assets – an annualized growth rate of 5.8%."
+]
+]
+},
+"T": {
+"d": "2026-10-21",
+"hl": [
+[
+"2028년까지 장기 전망 유지, 2026~2028년 주주환원 450억 달러 이상 계획",
+"AT&T maintains its long-term outlook for improved growth in adjusted EBITDA* and adjusted EPS* and higher free cash flow* through 2028, its plans to return $45 billion+ to shareholders during 2026-2028 through dividends and share repurchases, and an expectation that its net debt-to-adjusted EBITDA ratio* will return to a level consistent with its target in the 2.5x range during 2029."
+],
+[
+"인터넷 가입자 순증 분기 신기록",
+"The Company achieved a record quarter for Advanced Connectivity internet net adds and grew its base of high-value converged relationships by approximately 350,000."
+]
+]
+},
+"COP": {
+"d": "2026-11-05",
+"hl": [
+[
+"4분기 생산량 하루 232~236만 배럴 예상",
+"Fourth-quarter 2026 production is expected to be 2.32 to 2.36 million barrels of oil equivalent per day."
+],
+[
+"다음 10년까지 현금흐름 성장 지속 자신",
+"Our differentiated value proposition, underpinned by the deepest, highest-quality upstream portfolio in the sector, positions us to deliver continued CFO and free cash flow growth at an advantaged reinvestment rate well into the next decade."
+]
+]
+},
+"ISRG": {
+"d": "2026-10-20",
+"hl": [
+[
+"여러 플랫폼에서 채택 확대, 하루 평균 1만 건 이상 시술",
+"Our strong performance this quarter was marked by broad-based adoption across our multi-port, single-port, and Ion platforms, with customers using our systems to perform, on average, over 10,000 procedures per day throughout the period"
+],
+[
+"시술 증가와 설치 대수 확대가 매출 성장을 이끎",
+"The higher third quarter revenue was driven by growth in procedure volume, higher operating lease revenue, and an increase in the installed base of systems."
+]
+]
+},
+"TJX": {
+"d": "2026-11-18",
+"hl": [
+[
+"따뜻한 날씨가 일부 수요를 눌렀지만 연말로 갈수록 판매 가속 예상",
+"Looking ahead to the fourth quarter, while we believe the unseasonably warm weather in the U.S. and Canada has been holding back consumer demand in some categories, we are expecting sales momentum to accelerate throughout the holiday season."
+],
+[
+"연간 동일매장 매출 4% 증가 예상",
+"For the full year Fiscal 2027, the Company now expects consolidated comparable sales to be up 4%."
+]
+]
+},
+"FTNT": {
+"d": "2026-10-28",
+"hl": [
+[
+"올해 세 번째로 연간 청구액(빌링) 가이던스 상향",
+"We are very pleased with our excellent third quarter results, which reflect strong execution and broad-based demand across our entire portfolio, allowing us to raise our 2026 billings guidance for the third time this year"
+]
+]
+},
+"PFE": {
+"d": "2026-11-03",
+"hl": [
+[
+"연간 매출과 조정 EPS 가이던스 상향",
+"Today, we are raising our full-year 2026 Revenue and Adjusted diluted EPS guidance, reflecting our strong year-to-date performance and confidence in our business."
+]
+]
+},
+"ACN": {
+"d": "2026-12-17",
+"hl": [
+[
+"신규 수주 215억 달러, 1억 달러 이상 고객 수주 32건",
+"We continue to see strong demand for reinvention, with $21.5 billion in bookings and 32 quarterly client bookings of $100 million or more."
+],
+[
+"강한 출발로 연간 전망에 대한 자신감 강화",
+"Our strong start to fiscal 2027 reinforces our confidence in our full-year outlook, and we remain focused on executing our strategy for long-term growth."
+]
+]
+},
+"NET": {
+"d": "2026-11-05",
+"hl": [
+[
+"약 4년 만에 가장 빠른 매출 성장, 수익성도 확대",
+"We accelerated growth, delivering our fastest revenue growth in nearly four years, while expanding profitability"
+]
+]
+},
+"LMT": {
+"d": "2026-10-22",
+"hl": [
+[
+"2분기 연속 매출·EPS·현금흐름 전망 상향",
+"The sustained financial momentum across our portfolio gives us confidence to increase our outlook for sales, earnings per share and free cash flow, the second consecutive quarter we have raised our financial guidance."
+],
+[
+"수주잔고 2,920억 달러로 신기록",
+"Backlog grew 27% since the second quarter of 2026, setting another new record at $292.0 billion."
+]
+]
+},
+"STX": {
+"d": "2026-10-27",
+"hl": [
+[
+"장기 수요가 뚜렷해 여러 해에 걸친 성장 국면으로 판단",
+"Data creation, retention and reuse continue to compound storage demand with long term customer demand visibility reinforcing our view of a multi-year growth phase."
+]
+]
+},
+"WDC": {
+"d": "2026-10-22",
+"hl": [
+[
+"강한 수요로 예상을 웃도는 출발",
+"Fiscal 2027 is off to a strong start, with results exceeding expectations, driven by robust customer demand and disciplined execution."
+],
+[
+"분기 배당 17% 인상",
+"Reflecting our confidence in the business and our commitment to return capital to shareholders, we are raising our quarterly cash dividend by 17% to $0.175 per share"
+]
+]
+},
+"CB": {
+"d": "2026-10-20",
+"hl": [
+[
+"USI 보험서비스 지분을 에이온(Aon)에 매각, 4억 6,000만 달러 차익 예상",
+"… holding company partnership with KKR, agreed to sell our investment in USI Insurance Services to Aon, which is expected to result in a realized gain of $460 million on an investment of $740 million."
+],
+[
+"모든 사업이 고르게 기여한 매우 강한 분기",
+"We had a really strong quarter with strong contributions from all of our businesses."
+]
+]
+},
+"SPGI": {
+"d": "2026-10-27",
+"hl": [
+[
+"조정 EPS가 기존 가이던스(17.50~17.75달러)를 웃돌 전망",
+"Adjusted diluted EPS is expected to be higher than the prior guidance range of $17.50 to $17.75, driven by the combined impact of higher revenue and margin expansion."
+],
+[
+"2026년 매출 7.4~8.4% 성장 예상",
+"2026 guidance calls for revenue growth of 7.4% to 8.4%, and organic constant currency growth of 7.5% to 8.5%."
+]
+]
+},
+"VRTX": {
+"d": "2026-11-02",
+"hl": [
+[
+"연간 매출 가이던스 상향",
+"BOSTON -- Vertex Pharmaceuticals Incorporated (Nasdaq: VRTX) today reported consolidated financial results for the third quarter ended September 30, 2026, and raised its full year 2026 revenue guidance."
+],
+[
+"크리네틱스 인수 완료, 다변화된 제품군이 강한 매출 성장 견인",
+"Vertex delivered excellent third quarter results marked by strong revenue growth across the increasingly diversified portfolio, continued advancement of the R&D pipeline, and the successful close of the Crinetics Pharmaceuticals acquisition"
+]
+]
+},
+"ETN": {
+"d": "2026-11-03",
+"hl": [
+[
+"유기적 성장과 마진 모두 가이던스 상단 초과",
+"We delivered organic growth and segment margins above the high end of our guidance, driven by strong demand across our markets and continued momentum across our Electrical businesses."
+],
+[
+"사상 최대 주문, 수주잔고도 계속 확대",
+"Record orders grew sequentially, backlog continued to expand, and we remain well-positioned to help customers deliver on their critical power infrastructure investments."
+]
+]
+},
+"BA": {
+"d": "2026-10-27",
+"hl": [
+[
+"전체 수주잔고 7,450억 달러로 사상 최대",
+"Total company backlog at quarter end grew to a record $745 billion."
+],
+[
+"737-7·737-10 인증, 해군 6세대 전투기 사업자 선정",
+"Recent milestones, including certification of the 737-7 and 737-10 and selection to design and build the Navy's sixth-generation fighter aircraft, are important steps as we continue building on our progress"
+]
+]
+},
+"MO": {
+"d": "2026-10-29",
+"hl": [
+[
+"연간 조정 EPS 5.66~5.74달러(+4.5~6.0%) 예상으로 상향",
+"We now expect to deliver adjusted diluted EPS in a range of $5.66 to $5.74, representing a growth rate of 4.5% to 6.0% from a base of $5.42 in 2025."
+]
+]
+},
+"CRM": {
+"d": "2026-12-02",
+"hl": [
+[
+"사상 최대 3분기, 유기적 성장 재가속",
+"We delivered a record third quarter and the reacceleration in organic growth we committed to last year"
+],
+[
+"연간 매출 가이던스를 462.5~464억 달러로 상향",
+"Raises midpoint of full year FY27 revenue guidance by $75M, $175M in CC, now expects full year FY27 revenue of $46.25 billion to $46.40 billion, up 11% - 12% Y/Y and approximately 11% in CC, including slightly above 3 points (\"pts\") Informatica contribution."
+]
+]
+},
+"UBER": {
+"d": "2026-11-04",
+"hl": [
+[
+"5분기 연속 총예약액 20% 이상 성장",
+"Uber delivered its fifth consecutive quarter of 20%+ Gross Bookings growth, driven by record audience and consumer engagement"
+],
+[
+"4분기 조정 EBITDA 31.3~32.3억 달러 예상",
+"Our outlook translates to Adjusted EBITDA of $3.13 billion to $3.23 billion."
+]
+]
+},
+"MCK": {
+"d": "2026-11-04",
+"hl": [
+[
+"연간 조정 EPS 가이던스를 45.60~46.40달러로 상향",
+"McKesson is raising its fiscal 2027 Adjusted Earnings per Diluted Share guidance to $45.60 to $46.40 from the previous range of $44.20 to $45.00."
+]
+]
+},
+"SCCO": {
+"d": "2026-10-21",
+"hl": [
+[
+"매출·조정 EBITDA·순이익 모두 사상 최대",
+"We are very pleased with our strong third-quarter performance, which delivered a record for net sales, adjusted EBITDA and net income."
+]
+]
+},
+"LOW": {
+"d": "2026-11-18",
+"hl": [
+[
+"6분기 연속 동일매장 매출 증가",
+"We just delivered our sixth consecutive quarter of positive comp sales driven by continued growth across Pro, Online and Home Services."
+],
+[
+"수요 추세와 비용 압박을 반영해 연간 전망 수정",
+"The company is updating its outlook for fiscal year 2026 to reflect operational results for the first three quarters of the year as well as current demand trends and cost pressures across the business."
+]
+]
+},
+"ADP": {
+"d": "2026-10-28",
+"hl": [
+[
+"매출·마진·EPS 모두 자체 예상을 상회",
+"Our first quarter results exceeded our expectations across revenue growth, adjusted EBIT margin expansion, and adjusted EPS growth"
+],
+[
+"2027 회계연도 전망도 함께 수정",
+"ROSELAND, N.J. – October 28, 2026 – ADP (Nasdaq: ADP), a global leader in HR and payroll solutions, today announced its first quarter fiscal 2027 financial results and updated its fiscal 2027 outlook."
+]
+]
+},
+"PH": {
+"d": "2026-11-05",
+"hl": [
+[
+"연간 매출·마진·EPS·현금흐름 가이던스 상향",
+"With strong first quarter performance and increased order rates, we are raising our full year fiscal 2027 guidance for organic sales growth, adjusted segment operating margin, adjusted earnings per share and free cash flow."
+],
+[
+"모든 시장에서 수요 증가, 수주잔고 사상 최대",
+"We experienced increased demand across all market verticals, resulting in double-digit organic sales growth and record backlog levels."
+]
+]
+},
+"SBUX": {
+"d": "2026-10-29",
+"hl": [
+[
+"2026년 동일매장 성장 복귀와 마진 확대, 2027년에도 이어갈 계획",
+"In fiscal 2026, we returned to comp growth, expanded margin and delivered stronger earnings, and we intend to build on that progress in fiscal 2027"
+],
+[
+"지난 9월 북미 직영점 약 250곳 폐점",
+"As part of its efforts to strengthen its coffeehouse portfolio under its \"Back to Starbucks\" strategy, the company further assessed its existing North America store portfolio and in September 2026, closed approximately 250 company-operated North America coffeehouses that do not deliver the coffeehouse experience and financial performance expected of the brand."
+]
+]
+},
+"MDT": {
+"d": "2026-11-24",
+"hl": [
+[
+"연간 유기적 매출과 EPS 가이던스 유지",
+"The company today reiterated its FY27 organic revenue growth and EPS guidance."
+],
+[
+"성장 동력 확대와 함께 투자·인수를 지속",
+"Our leading franchises are performing well, newer growth drivers are scaling, and we continue to invest organically and through disciplined M&A to add new technologies and expand our growth opportunities."
+]
+]
+},
+"BKNG": {
+"d": "2026-11-03",
+"hl": [
+[
+"3분기 말 글로벌 여행 수요가 다소 둔화, 국내 여행은 견조",
+"Booking Holdings' guidance for the fourth quarter and full year of 2026 is as follows: Global travel demand moderated somewhat toward the end of the third quarter, reflecting softer international travel trends, while domestic travel has remained resilient."
+],
+[
+"중동 분쟁의 영향이 연말까지 이어진다고 가정",
+"Our guidance reflects these near-term disruptions and assumes that both the direct and indirect impacts of the Middle East conflict on travel persist through the end of the year."
+]
+]
+},
+"CME": {
+"d": "2026-10-21",
+"hl": [
+[
+"일평균 거래량 2,940만 계약으로 3분기 사상 최대",
+"Our average daily volume reached 29.4 million contracts, the highest Q3 ADV on record."
+],
+[
+"불확실성이 커지며 위험 관리 수요가 기록적으로 증가",
+"As uncertainty intensified in Q3, clients turned to CME Group in record numbers to manage risk and capitalize on opportunities"
+]
+]
+},
+"SYK": {
+"d": "2026-10-29",
+"hl": [
+[
+"연간 유기적 매출 6.5~7.0% 성장, 조정 EPS 14.80~14.90달러 예상",
+"We are updating our full year 2026 guidance and now expect organic net sales growth(2) in the range of 6.5% to 7.0% and adjusted net earnings per diluted share(2) to be in the range of $14.80 to $14.90."
+],
+[
+"4분기와 2027년으로 이어질 모멘텀 기대",
+"The underlying fundamentals of the business remain strong, and we expect a solid performance in Q4 and good momentum heading into 2027."
+]
+]
+},
+"NEM": {
+"d": "2026-10-22",
+"hl": [
+[
+"4분기 금 생산량이 올해 최고일 것으로 예상",
+"Newmont expects total attributable gold production in the fourth quarter of 2026 to be the strongest quarter of the year, driven by several of its managed operations."
+],
+[
+"연간 비용 전망은 개선됐지만 4분기 단위 비용은 상승 예상",
+"Although Newmont's full-year cost guidance has improved, unit costs are expected to increase in the fourth quarter primarily due to higher sustaining capital spend, as well as lower co-product volumes."
+]
+]
+},
+"SNDK": {
+"d": "2026-10-29",
+"hl": [
+[
+"매출 110억 달러, 전 분기 대비 23% 증가",
+"Fiscal first quarter revenue was $11.0 billion, up 23% sequentially, with GAAP net income reported at $8.1 billion ($52.60 diluted net income per share, up 20% sequentially)."
+],
+[
+"강한 수요로 데이터센터 사업이 크게 성장",
+"We have started fiscal year 2027 with another quarter of strong performance, with robust and growing demand for our products driving outpaced growth in our data center business"
+]
+]
+},
+"ENB": {
+"d": "2026-11-06",
+"hl": [
+[
+"조정 EBITDA·EPS 연평균 약 5% 성장이라는 중기 전망 유지",
+"The Company also reaffirms its medium-term outlook for adjusted EBITDA, DCF per share, and EPS average compound annual growth rate of approximately 5%."
+]
+]
+},
+"SO": {
+"d": "2026-11-05",
+"hl": [
+[
+"\"남동부가 전례 없는 속도로 성장하고 있다\"",
+"The Southeast is growing at a pace that is both unprecedented and transformational, and we believe Southern Company is well positioned for today and in the future"
+]
+]
+},
+"REGN": {
+"d": "2026-10-30",
+"hl": [
+[
+"듀피젠트·아일리아 HD·리브타요 모두 사상 최대 순매출",
+"This was an outstanding quarter for Regeneron, with Dupixent, EYLEA HD, and Libtayo each achieving record net sales"
+],
+[
+"셈디시란의 FDA 결정이 다음 달 예상",
+"We expect an FDA decision for cemdisiran in generalized myasthenia gravis next month; our Phase 3 programs in multiple myeloma, lymphoma, anticoagulation, and obesity continue to advance; and we have generated encouraging early data in MASH, POTS, and ovarian cancer."
+]
+]
+},
+"SNOW": {
+"d": "2026-12-02",
+"hl": [
+[
+"제품 매출 16.8억 달러(+45%), 4분기 연속 성장 가속",
+"Snowflake accelerated for the fourth straight quarter, growing product revenue 45% year-over-year to $1.68 billion, up from 29% a year ago"
+]
+]
+},
+"EQIX": {
+"d": "2026-10-28",
+"hl": [
+[
+"3분기 실적과 함께 연간 가이던스 상향",
+"Our Q3 results and raised full-year guidance reflect the differentiated position and growing importance of Equinix"
+],
+[
+"연간 조정 EBITDA 52.9~53.3억 달러, 마진 약 51% 예상",
+"Adjusted EBITDA is expected to range between $5.290 and $5.330 billion, reflecting an adjusted EBITDA margin of approximately 51%, an approximate 200 basis points expansion over the previous year."
+]
+]
+},
+"MAR": {
+"d": "2026-11-02",
+"hl": [
+[
+"글로벌 객실당 매출(RevPAR) 성장 전망을 4.5~5%로 상향",
+"For full year 2026, given our strong third quarter performance and expectations for continued healthy demand, we are raising our global RevPAR outlook and now expect growth of 4.5 to 5 percent."
+],
+[
+"9월까지 해외 신규 계약 사상 최대",
+"Our development activity remained strong, and we had record global organic signings year to date through September."
+]
+]
+},
+"HCA": {
+"d": "2026-10-27",
+"hl": [
+[
+"연간 실적이 가이던스 상단 절반에 들 것으로 예상",
+"The Company now believes its full year operating results will be in the upper half of its 2026 estimated guidance ranges previously issued on July 14, 2026."
+],
+[
+"연방 정책 변화의 어려움에도 긍정적인 연말 마무리 전망",
+"Despite the challenges brought about by federal policy changes this year, our colleagues have continued to provide high-quality care to patients, and we believe HCA Healthcare is positioned to end the year positively"
+]
+]
+},
+"COF": {
+"d": "2026-10-20",
+"hl": [
+[
+"디스커버 통합이 순조롭고 예상 시너지도 진전",
+"The Discover integration continues to go well and we're making good progress on delivering the expected synergies"
+],
+[
+"기말 예금은 36억 달러(1%) 감소",
+"Period-end total deposits decreased $3.6 billion, or 1 percent, to $480.7 billion, while average deposits decreased $4.2 billion, or 1 percent, to $482.6 billion."
+]
+]
+},
+"GD": {
+"d": "2026-10-30",
+"hl": [
+[
+"4개 부문 모두 매출 성장, 수주도 견조",
+"Our business had exceptional third quarter results, with revenue growth across all four segments, robust bookings and solid operational performance"
+]
+]
+},
+"VLO": {
+"d": "2026-10-22",
+"hl": [
+[
+"순이익 68억 달러, 주당 23.89달러(작년 3.53달러)",
+"SAN ANTONIO, October 22, 2026 – Valero Energy Corporation (NYSE: VLO, \"Valero\") today reported net income attributable to Valero stockholders of $6.8 billion, or $23.89 per share, for the third quarter of 2026, compared to $1.1 billion, or $3.53 per share, for the third quarter of 2025."
+],
+[
+"정유 설비를 역대 최고에 가까운 가동률로 운영",
+"Our refineries operated at near-record utilization rates, providing a reliable supply of critical transportation fuels during the quarter"
+]
+]
+},
+"CVS": {
+"d": "2026-11-04",
+"hl": [
+[
+"연간 EPS와 현금흐름 가이던스를 올리되, 비용 상승으로 남은 기간은 신중하게 전망",
+"The Company is increasing its full-year 2026 GAAP diluted EPS, Adjusted EPS and cash flow from operations guidance to reflect increases in the Health Care Benefits and Pharmacy & Consumer Wellness segments, while maintaining a cautious view for the remainder of the year in light of continued elevated cost trends and the potential for macro headwinds."
+],
+[
+"약가 인하와 제네릭 영향으로 매출 2.0% 감소",
+"Total revenues decreased 2.0% for the three months ended September 30, 2026 compared to the prior year primarily driven by regulatory-related price reductions on certain drugs, the impact of recent generic drug introductions and pharmacy reimbursement pressure."
+]
+]
+},
+"PWR": {
+"d": "2026-10-29",
+"hl": [
+[
+"수주잔고 637억 달러로 사상 최대",
+"Revenue, adjusted EBITDA and adjusted diluted earnings per share all achieved strong double-digit growth, cash flow was robust and total backlog reached a record $63.7 billion."
+],
+[
+"2027년 조정 EPS 두 자릿수 성장 기회",
+"We believe there is opportunity to deliver strong double-digit adjusted EPS growth in 2027, supported by continued backlog growth."
+]
+]
+},
+"ICE": {
+"d": "2026-10-29",
+"hl": [
+[
+"강한 모멘텀으로 4분기 진입",
+"… data and technology to meet our customers' needs, and we enter the fourth quarter with strong momentum."
+]
+]
+},
+"CEG": {
+"d": "2026-11-09",
+"hl": [
+[
+"올해 두 번째로 연간 이익 가이던스 중간값 상향",
+"This strong performance allowed us to raise the midpoint of our adjusted operating earnings guidance range for the second time this year"
+],
+[
+"캘버트클리프스 원전에 30억 달러 이상 투자, 190MW 증설",
+"The agreement will enable more than $3 billion in infrastructure investment in our Calvert Cliffs Clean Energy Center, including facility improvements and a 190 MW capacity expansion expected to come online between 2030 and 2032, while supporting the facility's continued operation and future relicensing."
+]
+]
+},
+"MRSH": {
+"d": "2026-10-15",
+"hl": [
+[
+"기초 매출 5% 성장, EPS 두 자릿수 성장",
+"Marsh delivered a strong third quarter, generating 5% underlying revenue growth and double-digit EPS growth."
+],
+[
+"재보험 매출은 6% 감소",
+"Reinsurance's revenue in the third quarter was $374 million, a decrease of 6%, on both a GAAP and underlying basis."
+]
+]
+},
+"HWM": {
+"d": "2026-10-29",
+"hl": [
+[
+"모든 면에서 견조, 가이던스 상단 초과",
+"Howmet's performance was solid in all dimensions, with third quarter results exceeding the high end of guidance."
+]
+]
+},
+"DUK": {
+"d": "2026-11-05",
+"hl": [
+[
+"연간 조정 EPS 가이던스를 6.70~6.80달러로 좁히고 2030년까지 5~7% 성장 전망 유지",
+"The company is narrowing its 2026 adjusted EPS guidance range to $6.70 to $6.80 and reaffirming its long-term adjusted EPS growth rate of 5% to 7% through 2030 off the 2025 guidance range midpoint of $6.30, with confidence to earn in the top half of the range beginning in 2028."
+]
+]
+},
+"PSX": {
+"d": "2026-10-28",
+"hl": [
+[
+"코스탈벤드 증설은 4분기 첫 물량, 2027년 초 완전 가동 예상",
+"Progressed the Coastal Bend expansion project, with initial volumes expected in the fourth quarter of 2026 and full ramp-up to 350 MBD in early 2027."
+]
+]
+},
+"MMM": {
+"d": "2026-10-20",
+"hl": [
+[
+"매출 성장, 마진 확대, EPS 두 자릿수 성장",
+"We delivered another quarter of strong results, including solid sales growth, continued margin expansion, double-digit EPS growth, and robust free cash flow"
+],
+[
+"연간 전망과 장기 성장에 대한 자신감 강화",
+"Improving productivity through structural transformation and a stronger pipeline of differentiated technologies reinforce our confidence in the full-year outlook and long-term growth and margin potential."
+]
+]
+},
+"BNY": {
+"d": "2026-10-15",
+"hl": [
+[
+"세전 이익률 39%, 유형자기자본수익률(ROTCE) 29%",
+"For the quarter, we generated a very solid pre-tax margin of 39% and a strong ROTCE of 29%."
+]
+]
+},
+"GLW": {
+"d": "2026-10-27",
+"hl": [
+[
+"4분기 핵심 매출 약 19%, 핵심 EPS 약 36% 성장 예상",
+"In the fourth quarter, we expect to grow core sales approximately 19% year over year to a range of $5.2 billion to $5.3 billion and grow core EPS approximately 36% year over year to a range of $0.96 to $1.00."
+],
+[
+"성장 가속 계획이 본격화",
+"Corning's strong third-quarter results and fourth-quarter outlook demonstrate that the acceleration of growth outlined in the company's \"20-30-40\" Springboard Plan has begun."
+]
+]
+},
+"CMCSA": {
+"d": "2026-10-22",
+"hl": [
+[
+"NBC유니버설·스카이 분사가 일정대로 진행 중",
+"We generated $4.2 billion in free cash flow and are making meaningful progress on the separation of NBCUniversal and Sky, which remains on track to create two independent companies with the financial strength and flexibility to pursue their respective growth strategies."
+],
+[
+"피콕 2분기 연속 흑자",
+"In Content & Experiences, Peacock delivered its second consecutive profitable quarter, generating $261 million in Adjusted EBITDA on $1.8 billion in revenue, driven by strong growth in distribution, while Universal surpassed $5 billion at the global box office, led by the record-breaking success of The Odyssey, now Universal's highest-grossing film of all time."
+],
+[
+"테마파크는 단기 경기 역풍, 장기 성장은 자신",
+"Despite near-term cyclical headwinds in Theme Parks, we remain confident in the business's long-term growth potential."
+]
+]
+},
+"AMT": {
+"d": "2026-10-27",
+"hl": [
+[
+"올해 세 번째 연간 전망 상향",
+"This momentum, combined with disciplined capital allocation, enabled us to raise our full-year outlook for the third time this year."
+],
+[
+"데이터센터 호조로 부동산 매출 전망 중간값을 5,500만 달러 상향",
+"As a result of Data Centers segment outperformance, the Company is raising the midpoint of its full year 2026 outlook for property revenue by $55 million."
+]
+]
+},
+"MSI": {
+"d": "2026-11-04",
+"hl": [
+[
+"수요가 매우 강해 3분기 주문과 수주잔고 모두 사상 최대",
+"We continue to see exceptionally strong demand across our safety and security solutions, driving record Q3 orders and an all-time record ending backlog."
+],
+[
+"공급망 대응으로 재고는 높은 수준을 유지할 전망",
+"The company expects inventory levels to remain elevated as it mitigates this dynamic supply chain environment."
+]
+]
+},
+"WMB": {
+"d": "2026-11-02",
+"hl": [
+[
+"조정 EBITDA 9% 증가, 연간 가이던스 상단 절반을 향해 순항",
+"Year-to-date Adjusted EBITDA increased 9% year over year to $6.2 billion, reflecting the strength of our natural gas transmission, storage and gathering businesses and keeping us on track toward the upper half of our 2026 guidance range."
+],
+[
+"2030년까지 연 11% 이상 EBITDA 성장 자신",
+"Our performance to date, combined with a growing slate of projects set to come online, gives us strong confidence in our ability to achieve our long-term 11% plus Adjusted EBITDA compound annual growth rate through 2030."
+]
+]
+},
+"CVNA": {
+"d": "2026-10-28",
+"hl": [
+[
+"정비 능력을 미리 늘려 중장기 성장 기반 마련",
+"By building excess reconditioning capacity, we expect to benefit from near-term operational flexibility while laying a clear foundation to support growth over the medium and long term."
+]
+]
+},
+"SNPS": {
+"d": "2026-12-08",
+"hl": [
+[
+"수주잔고 약 140억 달러, 전 분기보다 30억 달러 이상 증가",
+"… backlog of approximately $14 billion, up more than $3 billion sequentially, shows our momentum and reinforces our confidence in achieving our growth targets."
+],
+[
+"2027 회계연도 매출 111.5억 달러(중간값) 예상",
+"… year-over-year (YoY); expecting fiscal year 2027 revenue of $11.150 billion at the midpoint, consistent with guidance provided at Investor Day."
+]
+]
+},
+"UPS": {
+"d": "2026-10-27",
+"hl": [
+[
+"사업 강세를 근거로 연간 가이던스 상향",
+"Given the strength we see in the business, we are raising our full-year financial guidance."
+],
+[
+"역대 가장 자동화된 네트워크로 연말 성수기 진입",
+"As momentum builds, we are entering the holiday shipping season from a position of strength, with the most automated and efficient network in our history."
+]
+]
+},
+"EMR": {
+"d": "2026-11-04",
+"hl": [
+[
+"4분기 매출과 수익성이 예상 상회",
+"Emerson capped a strong 2026 with fourth quarter sales and profitability exceeding expectations"
+],
+[
+"기초 주문 14% 증가, 대형 프로젝트 수요가 매우 강함",
+"Underlying orders were up 14%, supported by exceptional long-cycle project activity in our growth verticals."
+]
+]
+},
+"CSX": {
+"d": "2026-10-21",
+"hl": [
+[
+"더 많은 화물을 운송하며 강한 이익 성장",
+"CSX delivered strong earnings growth in the third quarter as disciplined execution helped us move more freight, for more customers, while maintaining our high standards for safety and service"
+]
+]
+},
+"TT": {
+"d": "2026-10-29",
+"hl": [
+[
+"유기적 매출 16%, EPS 25% 성장, 영업이익 사상 최대",
+"We delivered strong performance in the third quarter, including organic revenue growth of 16 percent, record operating income and earnings-per-share growth of 25 percent"
+],
+[
+"공급망·물가 부담 속에서도 EPS 가이던스 유지",
+"… revenue guidance and reaffirming our earnings-per-share guidance, even as we navigate supply chain and inflationary headwinds."
+]
+]
+},
+"CDNS": {
+"d": "2026-10-26",
+"hl": [
+[
+"2026년 매출 성장 전망을 21%로 상향",
+"With broad-based business momentum, expanding technology leadership and a record backlog, we are raising our 2026 revenue outlook to 21% year-over-year growth"
+],
+[
+"수주잔고 82억 달러로 사상 최대",
+"With record backlog of $8.2 billion and continued strength in recurring revenue, we are poised to deliver a strong 2026."
+]
+]
+},
+"CTAS": {
+"d": "2026-12-17",
+"hl": [
+[
+"연간 재무 가이던스 상향",
+"As we look ahead to the rest of fiscal 2027, we are raising our full fiscal year financial guidance."
+],
+[
+"매출과 영업이익 모두 사상 최대",
+"Our employee-partners continued to execute at a high level during the second quarter, delivering record revenue and operating income."
+]
+]
+},
+"RCL": {
+"d": "2026-10-27",
+"hl": [
+[
+"휴가 수요가 계속 강하고 모멘텀도 빨라짐",
+"Our third quarter results reflect continued strong consumer demand for our vacation experiences and the accelerated momentum across our industry leading brands"
+],
+[
+"3분기 호조로 이익 전망을 올렸지만 연료비·환율이 일부 상쇄",
+"The increase in earnings expectations reflects the stronger-than-expected third quarter performance partially offset by higher than anticipated fuel costs (based on current at-the-pump rates) and currency exchange rates."
+]
+]
+},
+"ECL": {
+"d": "2026-10-27",
+"hl": [
+[
+"4분기 매출 12~14% 증가 예상",
+"With continued strong pricing, further volume growth, and the acquisitions of Ovivo Electronics and CoolIT, Ecolab expects reported sales in the fourth quarter of 2026 to increase 12% to 14%."
+],
+[
+"인수 영향으로 조정 총마진 0.7%포인트 하락",
+"As expected, adjusted gross margin declined 70 bps due to the impact of M&A; excluding this, organic gross margin was stable as accelerating pricing offset rising commodity costs."
+]
+]
+}
+}

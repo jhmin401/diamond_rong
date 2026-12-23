@@ -149,6 +149,10 @@ a.card:hover{background:var(--chip)}
 .er .r b{display:block;font-weight:600}
 .er .lk{display:flex;gap:6px;flex:none}
 .er .lk a{font-size:12px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.er.has{flex-wrap:wrap}
+.er .hl{list-style:none;margin:0;padding:8px 11px;width:100%;background:var(--chip);border-radius:10px;font-size:13.5px;line-height:1.5}
+.er .hl li+li{margin-top:7px}
+.er .hl span{display:block;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
 .er .lk a:hover{color:var(--text);background:var(--chip)}
 .when{font-size:11px;padding:1px 6px;border-radius:4px;margin-left:4px;vertical-align:1px;background:var(--chip);color:var(--sub)}
 .when.pre{color:var(--s2)} .when.post{color:var(--s1)}
@@ -544,7 +548,7 @@ function makeBoard(p, cfg) {
       <div class="ctrl2"><div class="filters" id="${p}-eday"></div>
         <label class="edate">날짜 선택 <input type="date" id="${p}-edate"></label>${chips("ebig", [[1, "시총 100억 달러 이상"], [0, "전체"]], 1)}</div>
       <div id="${p}-elist"><div class="err" style="padding:24px 0">불러오는 중…</div></div>
-      <p class="sq-note">장전 발표는 한국시간 그날 밤, 장후 발표는 다음날 새벽(06시 전후)이고, 컨콜은 보통 발표 직후 열려요. ‘발표함’은 SEC 공시로 확인한 회사라 EPS가 없고, ‘발표문’에서 원문을 볼 수 있어요. ‘녹취록’은 컨콜 녹취록 검색으로 연결돼요.</p>
+      <p class="sq-note">장전 발표는 한국시간 그날 밤, 장후 발표는 다음날 새벽(06시 전후)이고, 컨콜은 보통 발표 직후 열려요. 회사 이름 아래 문구는 주요 기업 발표문에서 골라 번역한 것이고, 괄호 안이 영어 원문이에요. ‘발표함’은 SEC 공시로 확인한 회사라 EPS가 없고, ‘발표문’에서 원문을 볼 수 있어요. ‘녹취록’은 컨콜 녹취록 검색으로 연결돼요.</p>
     </section>` : "";
   const flowSec = p === "kr" ? `<section class="mkt">
       <div class="mhead"><h2>투자자별 순매수</h2><span class="badge" id="${p}-fday">-</span><span class="hours">단위 억원 · 장중엔 잠정치</span></div>
@@ -640,11 +644,14 @@ function makeBoard(p, cfg) {
       ? `<b>${eps(e.eps)} <span class="${e.sur > 0 ? "up" : e.sur < 0 ? "down" : ""}">${e.sur == null ? "" : `(${e.sur > 0 ? "+" : ""}${e.sur.toFixed(1)}%)`}</span></b>예상 ${eps(e.est)}`
       : `<b>예상 ${eps(e.est)}</b>${e.ly != null ? `작년 ${eps(e.ly)}` : `${e.n || 0}명 추정`}`;
     const q = encodeURIComponent(`${e.sym} ${e.nm.split(/[,(]/)[0]} earnings call transcript ${e.q || ""}`);
-    return `<div class="er"><div class="n">${nm}<span class="mk2">${esc(e.sym)}</span>${e.url ? "" : whenTxt(e)}
+    // 발표문 핵심 문구 (사람이 미리 옮겨 둔 것). 일정표와 공시 날짜가 며칠 어긋날 수 있다
+    const h = B.earn.hl?.[e.sym], hl = h && Math.abs(new Date(h.d) - new Date(e.d)) <= 4 * 864e5 ? h.hl : [];
+    return `<div class="er${hl.length ? " has" : ""}"><div class="n">${nm}<span class="mk2">${esc(e.sym)}</span>${e.url ? "" : whenTxt(e)}
         <small>${usCap(e.cap)}${e.q ? ` · ${esc(e.q)} 분기` : ""}${kstHint(e) ? " · " + kstHint(e) : ""}</small></div>
       <div class="r">${res}</div>
       <div class="lk">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">발표문</a>` : ""}<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">녹취록</a>
-        <a href="https://www.nasdaq.com/market-activity/stocks/${e.sym.toLowerCase().replace(".", "-")}/earnings" target="_blank" rel="noopener">실적</a></div></div>`;
+        <a href="https://www.nasdaq.com/market-activity/stocks/${e.sym.toLowerCase().replace(".", "-")}/earnings" target="_blank" rel="noopener">실적</a></div>
+      ${hl.length ? `<ul class="hl">${hl.map(([ko, en]) => `<li>${esc(ko)}<span lang="en">(${esc(en)})</span></li>`).join("")}</ul>` : ""}</div>`;
   };
   B.renderEarn = () => {
     if (p !== "us" || !B.data?.earn) return;
@@ -677,6 +684,8 @@ function makeBoard(p, cfg) {
       : `<div class="err" style="padding:24px 0">${E.error ? "불러오기 실패" : B.earn.big ? "시총 100억 달러 이상 발표가 없어요 · ‘전체’를 눌러 보세요" : "발표 일정이 없어요"}</div>`;
   };
   if (p === "us") {
+    // 못 받아도 일정과 링크는 그대로 보인다
+    fetch("data/highlights.json").then(r => r.ok ? r.json() : null).then(d => { if (d) { B.earn.hl = d; B.renderEarn(); } }).catch(() => {});
     $p("eday").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { B.earn.day = b.dataset.v; B.earn.picked = false; $p("edate").value = b.dataset.v; B.renderEarn(); } });
     $p("edate").addEventListener("change", async e => {
       if (!e.target.value || !B.data?.earn) return;

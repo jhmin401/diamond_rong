@@ -60,6 +60,8 @@ def main():
 
     # 실적 톤은 SEC가 GitHub 서버를 막아서 여기서 모으지 않는다. 내 PC에서 올린 tone.json을 그대로 쓴다
     write(OUT / "data" / "tone.json", server.tone_data())
+    # 발표문 핵심 문구 (한국어 + 영어 원문)
+    shutil.copy(BASE / "highlights.json", OUT / "data" / "highlights.json")
 
     for name, fn in [("market", server.market), ("newhigh", server.new_highs), ("macro", server.macro),
                      ("news", server.news), ("kr", server.kr_board), ("stocks", server.stocks),
