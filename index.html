@@ -1274,6 +1274,29 @@ try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`#tab
 load();
 for (const b of Object.values(BOARDS)) if (!$("#tab-" + b.p).hidden) b.load();
 setInterval(() => { load(); for (const b of Object.values(BOARDS)) if (!$("#tab-" + b.p).hidden) b.load(); if (!$("#tab-newhigh").hidden) loadHighs(); if (!$("#tab-news").hidden) loadNews(); }, 60000);
+
+// 사이트가 새 버전으로 바뀌면 열어 둔 화면도 새로고침 (버전은 build.py가 적어 넣는다)
+const VERSION = "__VERSION__";
+let touched = Date.now(), verBusy = false;
+for (const ev of ["pointerdown", "keydown", "wheel", "touchmove", "scroll", "input"])
+  addEventListener(ev, () => { touched = Date.now(); }, {passive: true, capture: true});
+async function checkVersion() {
+  // 보고 있는 중에는 끊지 않는다: 다른 탭에 가 있거나 1분 동안 손대지 않았을 때만
+  const idle = () => document.hidden || Date.now() - touched > 60000;
+  if (verBusy || VERSION.startsWith("__") || !idle()) return;
+  verBusy = true;
+  try {
+    const r = await fetch("data/version.json", {cache: "no-store"});
+    const v = r.ok && (await r.json()).version;
+    if (v && v !== VERSION) {
+      // 저장된 예전 화면을 새 화면으로 바꾸고, 정말 새 버전일 때만 새로고침 (무한 반복 방지)
+      const page = await (await fetch(location.pathname, {cache: "reload"})).text();
+      if (page.includes(`VERSION = "${v}"`) && idle()) location.reload();
+    }
+  } catch (e) {} finally { verBusy = false; }
+}
+setInterval(checkVersion, 60000);
+document.addEventListener("visibilitychange", checkVersion);
 </script>
 </body>
 </html>

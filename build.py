@@ -4,6 +4,7 @@ public/ 폴더에 index.html과 data/*.json을 만든다.
 GitHub Actions가 15분마다 이 파일을 실행해서 사이트를 갱신한다.
 추정치(estimates.json)는 20시간보다 오래됐거나 종목이 너무 적을 때만 새로 모은다.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -37,9 +38,18 @@ def keep_live(name):
         return False
 
 
+def write_page():
+    """index.html에 버전을 적어 넣는다. 열어 둔 화면이 version.json과 비교해 새로고침한다."""
+    page = (BASE / "index.html").read_text(encoding="utf-8")
+    body = page + (BASE / "highlights.json").read_text(encoding="utf-8")
+    version = hashlib.sha256(body.encode()).hexdigest()[:12]
+    (OUT / "index.html").write_text(page.replace("__VERSION__", version, 1), encoding="utf-8")
+    write(OUT / "data" / "version.json", {"version": version})
+
+
 def main():
     (OUT / "data").mkdir(parents=True, exist_ok=True)
-    shutil.copy(BASE / "index.html", OUT / "index.html")
+    write_page()
 
     # 추정치는 오래 걸릴 수 있어서 먼저 모은다 (시세가 늦게 올라가지 않도록)
     est = BASE / "estimates.json"
