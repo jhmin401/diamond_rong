@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-// 헬로키티 테마: 기본 켜짐, 선택은 브라우저에 기억
-try { document.documentElement.dataset.skin = localStorage.getItem("skin") || "kitty"; }
-catch (e) { document.documentElement.dataset.skin = "kitty"; }
+// 처음에는 기본 테마, 헬로키티는 버튼으로 켠다. 선택은 브라우저에 기억
+try { document.documentElement.dataset.skin = localStorage.getItem("skin") || "basic"; }
+catch (e) { document.documentElement.dataset.skin = "basic"; }
 </script>
 <style>
 :root{
@@ -684,20 +684,32 @@ function makeBoard(p, cfg) {
       : `<div class="err" style="padding:24px 0">${E.error ? "불러오기 실패" : B.earn.big ? "시총 100억 달러 이상 발표가 없어요 · ‘전체’를 눌러 보세요" : "발표 일정이 없어요"}</div>`;
   };
   if (p === "us") {
-    // 못 받아도 일정과 링크는 그대로 보인다
-    fetch("data/highlights.json").then(r => r.ok ? r.json() : null).then(d => { if (d) { B.earn.hl = d; B.renderEarn(); } }).catch(() => {});
-    $p("eday").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { B.earn.day = b.dataset.v; B.earn.picked = false; $p("edate").value = b.dataset.v; B.renderEarn(); } });
-    $p("edate").addEventListener("change", async e => {
-      if (!e.target.value || !B.data?.earn) return;
-      B.earn.day = e.target.value; B.earn.picked = true; B.earn.histErr = false;
+    const openDay = async day => {
+      B.earn.day = day; B.earn.picked = true; B.earn.histErr = false;
       B.renderEarn();
-      if (B.data.earn.days.includes(B.earn.day) || (B.earn.hist && Date.now() - B.earn.histAt < 600000)) return;
+      if (B.data?.earn?.days.includes(day) || (B.earn.hist && Date.now() - B.earn.histAt < 600000)) return;
       try {
         const r = await fetch("data/earnings.json", {cache: "no-store"});
         if (!r.ok) throw new Error(r.status);
         B.earn.hist = await r.json(); B.earn.histAt = Date.now();
       } catch (err) { B.earn.histErr = true; }
       B.renderEarn();
+    };
+    // 처음에는 핵심 문구가 있는 가장 최근 날을 연다. 못 받아도 일정과 링크는 그대로 보인다
+    fetch("data/highlights.json").then(r => r.ok ? r.json() : null).then(async d => {
+      if (!d) return;
+      B.earn.hl = d;
+      const last = Object.values(d).filter(x => x.hl.length).map(x => x.d).sort().pop();
+      if (B.earn.touched || !last) return B.renderEarn();
+      await openDay(last);
+      // 지난 기록도 못 받았으면 원래대로 오늘 근처를 연다
+      if (!B.earn.touched && B.earn.histErr) { B.earn.day = null; B.earn.picked = false; B.earn.histErr = false; B.renderEarn(); }
+    }).catch(() => {});
+    $p("eday").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { B.earn.touched = true; B.earn.day = b.dataset.v; B.earn.picked = false; $p("edate").value = b.dataset.v; B.renderEarn(); } });
+    $p("edate").addEventListener("change", e => {
+      if (!e.target.value || !B.data?.earn) return;
+      B.earn.touched = true;
+      openDay(e.target.value);
     });
     $p("elist").addEventListener("click", e => { const b = e.target.closest("button.co"); if (b) { B.open(b.dataset.code); $p("sq").closest("section").scrollIntoView({behavior: "smooth", block: "start"}); } });
   }
