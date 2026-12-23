@@ -668,7 +668,7 @@ function makeBoard(p, cfg) {
       const wd = new Date(day + "T00:00:00Z").getUTCDay();
       $p("elist").innerHTML = `<div class="err" style="padding:24px 0">${wd % 6 === 0 ? "주말에는 발표 일정이 없어요"
         : day < input.min || day > input.max ? `${mdw(input.min)}부터 ${mdw(input.max)}까지 고를 수 있어요`
-        : day > E.today && (inWeek || H) ? "앞으로의 일정은 지금 받아오지 못하고 있어요 (나스닥 접속 문제)"
+        : day > E.today && (inWeek || H) ? "추후 공개"
         : inWeek ? "불러오기 실패"
         : B.earn.histErr ? "불러오기 실패 · 잠시 후 다시 골라 주세요" : H ? "아직 모으지 못한 날짜예요 · 나중에 다시 확인해 주세요" : "불러오는 중…"}</div>`;
       return;
