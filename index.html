@@ -232,6 +232,9 @@ span.co{cursor:default}
 .nw .m{font-size:12px;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
 .nw .s{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw .new{color:var(--up);font-weight:700;margin-left:4px}
+.edate{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.edate input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color-scheme:light dark}
+:root[data-theme="dark"] .edate input{color-scheme:dark}
 /* 실적 톤 */
 .tn-row{border-top:1px solid var(--line)}
 .tn-row:first-child{border-top:0}
@@ -537,10 +540,11 @@ function makeBoard(p, cfg) {
   if (!cfg.idx.some(x => x[0] === B.kc.idx)) B.kc.idx = cfg.idx[0][0];
   const chips = (id, list, cur) => `<div class="filters" id="${p}-${id}">${list.map(([v, t]) => `<button data-v="${v}" class="${String(v) === String(cur) ? "on" : ""}">${t}</button>`).join("")}</div>`;
   const earnSec = p === "us" ? `<section class="mkt">
-      <div class="mhead"><h2>실적 발표 · 컨콜</h2><span class="badge" id="${p}-ecount">-</span><span class="hours">나스닥 실적 캘린더 · 미국 날짜 기준</span></div>
-      <div class="ctrl2"><div class="filters" id="${p}-eday"></div>${chips("ebig", [[1, "시총 100억 달러 이상"], [0, "전체"]], 1)}</div>
+      <div class="mhead"><h2>실적 발표 · 컨콜</h2><span class="badge" id="${p}-ecount">-</span><span class="hours">나스닥·SEC · 미국 날짜 기준</span></div>
+      <div class="ctrl2"><div class="filters" id="${p}-eday"></div>
+        <label class="edate">날짜 선택 <input type="date" id="${p}-edate"></label>${chips("ebig", [[1, "시총 100억 달러 이상"], [0, "전체"]], 1)}</div>
       <div id="${p}-elist"><div class="err" style="padding:24px 0">불러오는 중…</div></div>
-      <p class="sq-note">장전 발표는 한국시간 그날 밤, 장후 발표는 다음날 새벽(06시 전후)이고, 컨콜은 보통 발표 직후 열려요. ‘녹취록’은 컨콜 녹취록 검색으로 연결돼요.</p>
+      <p class="sq-note">장전 발표는 한국시간 그날 밤, 장후 발표는 다음날 새벽(06시 전후)이고, 컨콜은 보통 발표 직후 열려요. ‘발표함’은 SEC 공시로 확인한 회사라 EPS가 없고, ‘발표문’에서 원문을 볼 수 있어요. ‘녹취록’은 컨콜 녹취록 검색으로 연결돼요.</p>
     </section>` : "";
   const flowSec = p === "kr" ? `<section class="mkt">
       <div class="mhead"><h2>투자자별 순매수</h2><span class="badge" id="${p}-fday">-</span><span class="hours">단위 억원 · 장중엔 잠정치</span></div>
@@ -631,31 +635,61 @@ function makeBoard(p, cfg) {
   const earnRow = e => {
     const s = B.byCode.get(e.sym);
     const nm = s ? `<button class="co" data-code="${esc(e.sym)}">${esc(s[1] || e.nm)}</button>` : `<span class="co">${esc(e.nm)}</span>`;
-    const res = e.eps != null
+    const res = e.url ? "<b>발표함</b>"
+      : e.eps != null
       ? `<b>${eps(e.eps)} <span class="${e.sur > 0 ? "up" : e.sur < 0 ? "down" : ""}">${e.sur == null ? "" : `(${e.sur > 0 ? "+" : ""}${e.sur.toFixed(1)}%)`}</span></b>예상 ${eps(e.est)}`
       : `<b>예상 ${eps(e.est)}</b>${e.ly != null ? `작년 ${eps(e.ly)}` : `${e.n || 0}명 추정`}`;
     const q = encodeURIComponent(`${e.sym} ${e.nm.split(/[,(]/)[0]} earnings call transcript ${e.q || ""}`);
-    return `<div class="er"><div class="n">${nm}<span class="mk2">${esc(e.sym)}</span>${whenTxt(e)}
-        <small>${usCap(e.cap)} · ${esc(e.q || "")} 분기${kstHint(e) ? " · " + kstHint(e) : ""}</small></div>
+    return `<div class="er"><div class="n">${nm}<span class="mk2">${esc(e.sym)}</span>${e.url ? "" : whenTxt(e)}
+        <small>${usCap(e.cap)}${e.q ? ` · ${esc(e.q)} 분기` : ""}${kstHint(e) ? " · " + kstHint(e) : ""}</small></div>
       <div class="r">${res}</div>
-      <div class="lk"><a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">녹취록</a>
+      <div class="lk">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">발표문</a>` : ""}<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">녹취록</a>
         <a href="https://www.nasdaq.com/market-activity/stocks/${e.sym.toLowerCase().replace(".", "-")}/earnings" target="_blank" rel="noopener">실적</a></div></div>`;
   };
   B.renderEarn = () => {
     if (p !== "us" || !B.data?.earn) return;
-    const E = B.data.earn, all = E.items;
-    if (!B.earn.day || !E.days.includes(B.earn.day)) {
+    const E = B.data.earn, all = E.items, H = B.earn.hist;
+    if (!B.earn.day || (!B.earn.picked && !E.days.includes(B.earn.day))) {
       // 오늘(미국)부터 일정이 있는 가장 가까운 날
-      B.earn.day = E.days.find(d => d >= E.today && all.some(x => x.d === d && x.cap >= 10000)) || E.days.at(-1);
+      // 앞으로의 일정이 없으면 발표가 있었던 가장 최근 날
+      const has = d => all.some(x => x.d === d && x.cap >= 10000);
+      B.earn.day = E.days.find(d => d >= E.today && has(d)) || E.days.findLast(has) || E.today;
     }
     $p("eday").innerHTML = E.days.map(d => `<button data-v="${d}" class="${d === B.earn.day ? "on" : ""}">${d === E.today ? "오늘 " : ""}${mdw(d)}</button>`).join("");
-    const list = all.filter(x => x.d === B.earn.day && (!B.earn.big || x.cap >= 10000));
-    $p("ecount").textContent = list.length + "개";
+    const day = B.earn.day, input = $p("edate");
+    input.min = H?.from || addDay(E.today, -92); input.max = H?.to || addDay(E.today, 31);
+    if (document.activeElement !== input) input.value = day;
+    // 버튼에 있는 날은 15분마다 갱신되는 자료, 그 밖의 날은 날짜별로 모아 둔 자료
+    const inWeek = E.days.includes(day);
+    const src = inWeek ? (E.missing?.includes(day) ? null : all.filter(x => x.d === day)) : H?.days[day];
+    const list = (src || []).filter(x => !B.earn.big || x.cap >= 10000);
+    $p("ecount").textContent = (inWeek ? "" : mdw(day) + " · ") + (src ? list.length + "개" : "-");
+    if (!src) {
+      const wd = new Date(day + "T00:00:00Z").getUTCDay();
+      $p("elist").innerHTML = `<div class="err" style="padding:24px 0">${wd % 6 === 0 ? "주말에는 발표 일정이 없어요"
+        : day < input.min || day > input.max ? `${mdw(input.min)}부터 ${mdw(input.max)}까지 고를 수 있어요`
+        : day > E.today && (inWeek || H) ? "앞으로의 일정은 지금 받아오지 못하고 있어요 (나스닥 접속 문제)"
+        : inWeek ? "불러오기 실패"
+        : B.earn.histErr ? "불러오기 실패 · 잠시 후 다시 골라 주세요" : H ? "아직 모으지 못한 날짜예요 · 나중에 다시 확인해 주세요" : "불러오는 중…"}</div>`;
+      return;
+    }
     $p("elist").innerHTML = list.length ? list.map(earnRow).join("")
       : `<div class="err" style="padding:24px 0">${E.error ? "불러오기 실패" : B.earn.big ? "시총 100억 달러 이상 발표가 없어요 · ‘전체’를 눌러 보세요" : "발표 일정이 없어요"}</div>`;
   };
   if (p === "us") {
-    $p("eday").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { B.earn.day = b.dataset.v; B.renderEarn(); } });
+    $p("eday").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { B.earn.day = b.dataset.v; B.earn.picked = false; $p("edate").value = b.dataset.v; B.renderEarn(); } });
+    $p("edate").addEventListener("change", async e => {
+      if (!e.target.value || !B.data?.earn) return;
+      B.earn.day = e.target.value; B.earn.picked = true; B.earn.histErr = false;
+      B.renderEarn();
+      if (B.data.earn.days.includes(B.earn.day) || (B.earn.hist && Date.now() - B.earn.histAt < 600000)) return;
+      try {
+        const r = await fetch("data/earnings.json", {cache: "no-store"});
+        if (!r.ok) throw new Error(r.status);
+        B.earn.hist = await r.json(); B.earn.histAt = Date.now();
+      } catch (err) { B.earn.histErr = true; }
+      B.renderEarn();
+    });
     $p("elist").addEventListener("click", e => { const b = e.target.closest("button.co"); if (b) { B.open(b.dataset.code); $p("sq").closest("section").scrollIntoView({behavior: "smooth", block: "start"}); } });
   }
 

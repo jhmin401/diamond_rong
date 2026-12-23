@@ -5,7 +5,9 @@ http://localhost:8080 (같은 와이파이의 폰: http://PC주소:8080)
   /data/*.json  시세·신고가·매크로·뉴스·추정치·국장(차트·공시)·종목 JSON (GitHub Pages와 같은 주소)
 """
 import json
+import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -430,44 +432,161 @@ def sec_8k(days=4):
     return out
 
 
-def earnings_week():
-    """나스닥 실적 발표 일정: 미국 기준 지난 3거래일 ~ 다음 7거래일 (시총 3억 달러 이상)."""
-    ny = time.time() - 5 * 3600  # 미국 동부 (대략)
-    days = []
-    for k in range(-5, 12):
-        t = ny + k * 86400
-        if time.gmtime(t).tm_wday < 5:
-            days.append(time.strftime("%Y-%m-%d", time.gmtime(t)))
-    days = [d for d in days if d < time.strftime("%Y-%m-%d", time.gmtime(ny))][-3:] + \
-           [d for d in days if d >= time.strftime("%Y-%m-%d", time.gmtime(ny))][:7]
+_us_lock = threading.Lock()
 
+
+def us_by_symbol():
+    """티커 → us_stocks() 한 줄. 여러 스레드가 동시에 불러도 한 번만 받는다."""
+    with _us_lock:
+        return {r[0]: r for r in us_stocks()["rows"]}
+
+
+def sec_earnings(day):
+    """그날 SEC에 실적(8-K 2.02)을 낸 회사. EPS·예상치는 없고, us_stocks()에 있는 회사만."""
+    import re
+    known, seen, out = us_by_symbol(), set(), []
+    for page in range(10):
+        url = ("https://efts.sec.gov/LATEST/search-index?q=%222.02%22&forms=8-K&dateRange=custom"
+               f"&startdt={day}&enddt={day}&from={page * 100}")
+        try:
+            hits = get_json(url, {"User-Agent": SEC_UA})["hits"]["hits"]
+        except urllib.error.HTTPError:  # SEC 검색이 가끔 500을 준다
+            time.sleep(1.5)
+            hits = get_json(url, {"User-Agent": SEC_UA})["hits"]["hits"]
+        for h in hits:
+            src = h["_source"]
+            m = re.search(r"\(([A-Z0-9.\-, ]+)\)\s+\(CIK (\d+)\)", " ".join(src.get("display_names", [])))
+            if not m or "2.02" not in src.get("items", []):
+                continue
+            sym = next((s for s in (x.strip().replace("-", ".") for x in m.group(1).split(",")) if s in known), None)
+            if not sym or sym in seen or not known[sym][5]:
+                continue
+            seen.add(sym)
+            adsh = src["adsh"]
+            out.append({"d": day, "sym": sym, "nm": known[sym][2] or known[sym][1], "cap": known[sym][5], "when": "",
+                        "url": f"https://www.sec.gov/Archives/edgar/data/{int(m.group(2))}/{adsh.replace('-', '')}/{adsh}-index.htm"})
+        if len(hits) < 100:
+            break
+    return sorted(out, key=lambda x: -x["cap"])
+
+
+_nasdaq_fails = []  # 이번 실행에서 나스닥 일정이 실패한 시각들
+
+
+def earnings_day(day):
+    """그날(미국 날짜) 실적 발표 목록 (시총 큰 순). 못 받으면 예외.
+
+    나스닥이 막히면 지난 날짜는 SEC 공시로 대신한다 (앞으로의 일정은 SEC에 없다)."""
+    recent = [t for t in _nasdaq_fails if time.time() - t < 600]
+    if len(recent) < 3:
+        try:
+            return nasdaq_earnings(day)
+        except Exception as e:
+            _nasdaq_fails.append(time.time())
+            print(f"  나스닥 실적 일정 {day}: 실패 {e}")
+    if day > ny_day():
+        raise RuntimeError("나스닥이 막혀 앞으로의 일정을 받지 못함")
+    return sec_earnings(day)
+
+
+def nasdaq_earnings(day):
+    """나스닥 실적 캘린더 (시총 3억 달러 이상)."""
     def money(v):
         try:
             return float(str(v).replace("$", "").replace(",", "").replace("(", "-").replace(")", ""))
         except (TypeError, ValueError):
             return None
 
-    def one(day):
-        try:
-            rows = get_json(f"https://api.nasdaq.com/api/calendar/earnings?date={day}", NASDAQ_HEADERS)["data"]["rows"] or []
-        except Exception:
-            return []
-        out = []
-        for r in rows:
-            cap = money(r.get("marketCap"))
-            if not cap or cap < 3e8:
-                continue
-            out.append({"d": day, "sym": r["symbol"], "nm": r["name"], "cap": round(cap / 1e6),
-                        "when": {"time-pre-market": "pre", "time-after-hours": "post"}.get(r.get("time"), ""),
-                        "q": r.get("fiscalQuarterEnding"), "est": money(r.get("epsForecast")), "n": r.get("noOfEsts"),
-                        "eps": money(r.get("eps")), "sur": money(r.get("surprise")), "ly": money(r.get("lastYearEPS"))})
-        return out
+    d = get_json(f"https://api.nasdaq.com/api/calendar/earnings?date={day}", NASDAQ_HEADERS, timeout=15)
+    if (d.get("status") or {}).get("rCode", 200) != 200:
+        raise RuntimeError("나스닥 응답 오류")
+    out = []
+    for r in (d.get("data") or {}).get("rows") or []:
+        cap = money(r.get("marketCap"))
+        if not cap or cap < 3e8:
+            continue
+        out.append({"d": day, "sym": r["symbol"], "nm": r["name"], "cap": round(cap / 1e6),
+                    "when": {"time-pre-market": "pre", "time-after-hours": "post"}.get(r.get("time"), ""),
+                    "q": r.get("fiscalQuarterEnding"), "est": money(r.get("epsForecast")), "n": r.get("noOfEsts"),
+                    "eps": money(r.get("eps")), "sur": money(r.get("surprise")), "ly": money(r.get("lastYearEPS"))})
+    return sorted(out, key=lambda x: -x["cap"])
 
-    with ThreadPoolExecutor(5) as ex:
-        res = list(ex.map(one, days))
-    items = [x for part in res for x in part]
-    items.sort(key=lambda x: (x["d"], -x["cap"]))
-    return {"days": days, "today": time.strftime("%Y-%m-%d", time.gmtime(ny)), "items": items}
+
+def ny_day(shift=0):
+    """미국 동부 날짜 (대략)."""
+    return time.strftime("%Y-%m-%d", time.gmtime(time.time() - 5 * 3600 + shift * 86400))
+
+
+def ny_weekdays(a, b):
+    """미국 기준 오늘 + a일 ~ 오늘 + b일 중 평일."""
+    days = (ny_day(k) for k in range(a, b + 1))
+    return [d for d in days if time.strptime(d, "%Y-%m-%d").tm_wday < 5]
+
+
+def earnings_week():
+    """나스닥 실적 발표 일정: 미국 기준 지난 3거래일 ~ 다음 7거래일."""
+    today = ny_day()
+    days = ny_weekdays(-5, -1)[-3:] + ny_weekdays(0, 11)[:7]
+    with ThreadPoolExecutor(3) as ex:
+        res = list(ex.map(lambda d: safe(earnings_day, d, label="실적 일정 " + d), days))
+    # 받지 못한 날은 "일정 없음"과 구분할 수 있게 따로 적는다
+    return {"days": days, "today": today, "items": [x for part in res for x in part or []],
+            "missing": [d for d, part in zip(days, res) if part is None]}
+
+
+EARN_BACK, EARN_AHEAD = 92, 31  # 날짜로 조회할 수 있는 범위 (일)
+EARN_PER_RUN = 24               # 한 번에 새로 받는 날짜 수. 처음에는 몇 번에 나눠 채운다
+_earn_cache = {"at": 0, "data": None}
+
+
+def earnings_history():
+    """날짜별 실적 일정 {from, to, at: {날짜: 받은 시각}, days: {날짜: [...]}}.
+
+    사이트에 있던 파일에 이어 채운다. 발표 후 1주일이 지나면 결과가 굳은 것으로 보고 다시 받지 않고,
+    그 전에는 12시간마다 새로 받는다."""
+    if _earn_cache["data"] and time.time() - _earn_cache["at"] < 600:
+        return _earn_cache["data"]
+    try:
+        old = json.loads(get(f"{SITE}/data/earnings.json?t={int(time.time())}"))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise  # 있던 기록을 잃지 않도록 여기서 멈춘다 (build.py가 기존 파일을 유지)
+        old = {"at": {}, "days": {}}
+    want, now = ny_weekdays(-EARN_BACK, EARN_AHEAD), time.time()
+    at = {d: old["at"][d] for d in want if d in old["days"]}
+    days = {d: old["days"][d] for d in at}
+
+    def due(d):
+        if d not in at:
+            return True
+        settled = time.mktime(time.strptime(d, "%Y-%m-%d")) + 7 * 86400
+        return at[d] < settled and now - at[d] > 12 * 3600
+
+    # 오늘과 가까운 날부터 채운다
+    today = ny_day()
+    todo = sorted((d for d in want if due(d)), key=lambda d: abs(time.mktime(time.strptime(d, "%Y-%m-%d")) - now))
+    todo.sort(key=lambda d: d in at)
+    if len([t for t in _nasdaq_fails if now - t < 600]) >= 3:
+        todo = [d for d in todo if d <= today]  # 나스닥이 막혔으면 지난 날짜만 (SEC)
+    fails = []
+
+    def one(d):
+        if len(fails) >= 4:
+            return  # 나스닥이 막힌 것 같으면 그만
+        try:
+            days[d] = earnings_day(d)
+            at[d] = int(time.time())
+        except Exception as e:
+            fails.append(d)
+            print(f"  실적 일정 {d}: 실패 {e}")
+
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(one, todo[:EARN_PER_RUN]))
+    if not days:
+        raise RuntimeError("실적 일정을 하나도 받지 못함")
+    data = {"from": want[0], "to": want[-1], "today": today, "at": at, "days": dict(sorted(days.items())), "updated": int(now)}
+    _earn_cache.update(at=time.time(), data=data)
+    return data
 
 
 # S&P 500 11개 섹터 (SPDR 섹터 ETF)
@@ -772,7 +891,8 @@ class Handler(SimpleHTTPRequestHandler):
         api = {"/data/market.json": market, "/data/newhigh.json": new_highs, "/data/macro.json": macro,
                "/data/news.json": news, "/data/kr.json": kr_board, "/data/stocks.json": stocks,
                "/data/us.json": us_board, "/data/us_stocks.json": us_stocks,
-               "/data/estimates.json": estimates_data, "/data/tone.json": tone_data}.get(self.path.split("?")[0])
+               "/data/estimates.json": estimates_data, "/data/tone.json": tone_data,
+               "/data/earnings.json": earnings_history}.get(self.path.split("?")[0])
         if api:
             try:
                 body = json.dumps(api(), ensure_ascii=False).encode()
@@ -795,7 +915,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    import threading
     threading.Thread(target=estimates_refresher, daemon=True).start()
     threading.Thread(target=tone_refresher, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

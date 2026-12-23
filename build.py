@@ -63,7 +63,8 @@ def main():
 
     for name, fn in [("market", server.market), ("newhigh", server.new_highs), ("macro", server.macro),
                      ("news", server.news), ("kr", server.kr_board), ("stocks", server.stocks),
-                     ("us", server.us_board), ("us_stocks", server.us_stocks)]:
+                     ("us", server.us_board), ("us_stocks", server.us_stocks),
+                     ("earnings", server.earnings_history)]:
         try:
             write(OUT / "data" / f"{name}.json", fn())
             print(f"{name}: OK")
